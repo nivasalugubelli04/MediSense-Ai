@@ -100,6 +100,9 @@ export default function LandingPage() {
             <button type="button" className="sp-dem" onClick={() => navigate('/signup')}>
               📝 Enter New Patient Details →
             </button>
+            <button type="button" className="sp-dem" onClick={() => navigate('/login')}>
+              🔐 Account Login
+            </button>
             <button type="button" className="sp-dem" onClick={handleDemoReset}>
               🚀 Load Demo Patient (Arjun Kumar)
             </button>

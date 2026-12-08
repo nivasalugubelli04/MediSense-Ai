@@ -6,6 +6,7 @@ import Toast from './components/Toast';
 import DonorAlertPopup from './components/DonorAlertPopup';
 
 import LandingPage from './pages/LandingPage';
+import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import ProfileSetupPage from './pages/ProfileSetupPage';
 import SosPage from './pages/SosPage';
@@ -36,18 +37,18 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* Open main interface directly on launch (no login gate) */}
+      {/* Open main interface directly on launch; swap "/" to <LandingPage /> if you want the welcome page as entry in the future */}
       <Route path="/" element={<AppLayout><SosPage /></AppLayout>} />
       <Route path="/home" element={<AppLayout><LandingPage /></AppLayout>} />
+      <Route path="/landing" element={<AppLayout><LandingPage /></AppLayout>} />
+      <Route path="/welcome" element={<AppLayout><LandingPage /></AppLayout>} />
       <Route path="/sos" element={<AppLayout><SosPage /></AppLayout>} />
       <Route path="/blood" element={<AppLayout><BloodPage /></AppLayout>} />
       <Route path="/chat" element={<AppLayout><ChatPage /></AppLayout>} />
       <Route path="/profile" element={<AppLayout><ProfilePage /></AppLayout>} />
       <Route path="/profile-setup" element={<AppLayout><ProfileSetupPage /></AppLayout>} />
       <Route path="/signup" element={<AppLayout><SignupPage /></AppLayout>} />
-
-      {/* Skip password login completely */}
-      <Route path="/login" element={<Navigate to="/" replace />} />
+      <Route path="/login" element={<AppLayout><LoginPage /></AppLayout>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -7,7 +7,7 @@ import { useToast } from '../context/ToastContext';
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const { user, profile, logout, socketTick } = useAuth();
+  const { user, profile, loginSuccess, socketTick } = useAuth();
   const { showToast } = useToast();
 
   const [sessions, setSessions] = useState([]);
@@ -47,10 +47,14 @@ export default function ProfilePage() {
     }
   }
 
-  function handleLogout() {
-    if (!window.confirm('Log out?')) return;
-    logout();
-    navigate('/');
+  async function handleResetDemo() {
+    try {
+      const data = await apiFetch('/api/auth/demo', { method: 'POST', body: '{}' });
+      loginSuccess(data);
+      showToast('🚀 Switched to Demo Patient: Arjun Kumar');
+    } catch (err) {
+      showToast(err.message);
+    }
   }
 
   return (
@@ -61,9 +65,12 @@ export default function ProfilePage() {
             <h1>My Health Profile</h1>
             <p>Persistent health record &amp; triage history</p>
           </div>
-          <button type="button" className="hdr-btn" onClick={() => navigate('/profile-setup')}>
-            ✏️ Edit
-          </button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/sos')}>🚨 SOS</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/chat')}>💬 Chat</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/blood')}>🩸 Blood</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/profile-setup')}>✏️ Edit</button>
+          </div>
         </div>
       </div>
 
@@ -192,8 +199,13 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div style={{ marginTop: 18 }}>
-          <button type="button" className="lob" onClick={handleLogout}>🚪 Log Out</button>
+        <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" className="btn-p" style={{ flex: 1, minWidth: 220 }} onClick={() => navigate('/signup')}>
+            📝 Enter / Switch Patient Details
+          </button>
+          <button type="button" className="lob" style={{ flex: 1, minWidth: 220 }} onClick={handleResetDemo}>
+            🚀 Reset to Demo Patient (Arjun Kumar)
+          </button>
         </div>
       </div>
     </>

@@ -220,6 +220,15 @@ export default function SosPage() {
             Not urgent? &nbsp; Chat with Medi-Sense AI →
           </button>
 
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="button" className="btn-s" style={{ padding: '9px 10px', fontSize: 12 }} onClick={() => navigate('/profile-setup')}>
+              🩺 Edit Medical Info
+            </button>
+            <button type="button" className="btn-s" style={{ padding: '9px 10px', fontSize: 12 }} onClick={() => navigate('/signup')}>
+              📝 Switch Patient
+            </button>
+          </div>
+
           <div className="sos-dc">
             ⚕️ Not a replacement for professional care. Life-threatening? Always call 108.
           </div>

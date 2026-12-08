@@ -58,17 +58,27 @@ export function AuthProvider({ children }) {
 
   const loadSession = useCallback(async () => {
     const token = localStorage.getItem(TOKEN_KEY);
-    if (!token) {
-      setLoading(false);
-      return;
+    if (token) {
+      try {
+        const data = await apiFetch('/api/auth/me');
+        setUser(data.user);
+        setProfile(data.profile);
+        connectSocket(data.user);
+        setLoading(false);
+        return;
+      } catch {
+        localStorage.removeItem(TOKEN_KEY);
+      }
     }
+
+    // Auto-start main session directly (skip login gate)
     try {
-      const data = await apiFetch('/api/auth/me');
-      setUser(data.user);
-      setProfile(data.profile);
-      connectSocket(data.user);
+      const demo = await apiFetch('/api/auth/demo', { method: 'POST', body: '{}' });
+      localStorage.setItem(TOKEN_KEY, demo.token);
+      setUser(demo.user);
+      setProfile(demo.profile || null);
+      connectSocket(demo.user);
     } catch {
-      localStorage.removeItem(TOKEN_KEY);
       setUser(null);
       setProfile(null);
     } finally {

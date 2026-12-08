@@ -89,7 +89,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="auth-page">
+    <div className="auth-page" style={{ minHeight: 'calc(100vh - 64px)' }}>
       <div className="auth-card">
         <div className="auth-hdr">
           <button type="button" className="auth-back" onClick={() => navigate('/')} aria-label="Back">←</button>

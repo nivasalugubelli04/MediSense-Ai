@@ -62,7 +62,7 @@ export default function ProfileSetupPage() {
       });
       setProfile(data.profile);
       showToast('✅ Health profile saved!');
-      navigate('/sos');
+      navigate('/profile');
     } catch (err) {
       showToast(err.message);
     } finally {
@@ -80,7 +80,11 @@ export default function ProfileSetupPage() {
             <h1>Health Profile Setup</h1>
             <p>Computed Risk Level: <strong>{previewRisk}</strong></p>
           </div>
-          <button type="button" className="hdr-btn" onClick={() => navigate('/sos')}>✕ Close</button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/sos')}>🚨 SOS</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/chat')}>💬 Chat</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/profile')}>✕ Back to Profile</button>
+          </div>
         </div>
       </div>
 

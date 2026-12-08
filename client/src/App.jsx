@@ -13,19 +13,6 @@ import BloodPage from './pages/BloodPage';
 import ChatPage from './pages/ChatPage';
 import ProfilePage from './pages/ProfilePage';
 
-function RequireAuth({ children }) {
-  const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
-        Loading Medi-Sense AI…
-      </div>
-    );
-  }
-  if (!user) return <Navigate to="/signup" replace />;
-  return children;
-}
-
 function AppLayout({ children }) {
   return (
     <>
@@ -37,11 +24,11 @@ function AppLayout({ children }) {
 }
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, color: 'var(--pd)' }}>
         Loading Medi-Sense AI…
       </div>
     );
@@ -49,36 +36,18 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={user ? <Navigate to="/sos" replace /> : <LandingPage />} />
-      <Route path="/signup" element={user ? <Navigate to="/chat" replace /> : <SignupPage />} />
-      <Route path="/login" element={<Navigate to="/signup" replace />} />
+      {/* Open main interface directly on launch (no login gate) */}
+      <Route path="/" element={<AppLayout><SosPage /></AppLayout>} />
+      <Route path="/home" element={<AppLayout><LandingPage /></AppLayout>} />
+      <Route path="/sos" element={<AppLayout><SosPage /></AppLayout>} />
+      <Route path="/blood" element={<AppLayout><BloodPage /></AppLayout>} />
+      <Route path="/chat" element={<AppLayout><ChatPage /></AppLayout>} />
+      <Route path="/profile" element={<AppLayout><ProfilePage /></AppLayout>} />
+      <Route path="/profile-setup" element={<AppLayout><ProfileSetupPage /></AppLayout>} />
+      <Route path="/signup" element={<AppLayout><SignupPage /></AppLayout>} />
 
-      <Route path="/profile-setup" element={
-        <RequireAuth>
-          <AppLayout><ProfileSetupPage /></AppLayout>
-        </RequireAuth>
-      } />
-      <Route path="/sos" element={
-        <RequireAuth>
-          <AppLayout><SosPage /></AppLayout>
-        </RequireAuth>
-      } />
-      <Route path="/blood" element={
-        <RequireAuth>
-          <AppLayout><BloodPage /></AppLayout>
-        </RequireAuth>
-      } />
-      <Route path="/chat" element={
-        <RequireAuth>
-          <AppLayout><ChatPage /></AppLayout>
-        </RequireAuth>
-      } />
-      <Route path="/profile" element={
-        <RequireAuth>
-          <AppLayout><ProfilePage /></AppLayout>
-        </RequireAuth>
-      } />
-
+      {/* Skip password login completely */}
+      <Route path="/login" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

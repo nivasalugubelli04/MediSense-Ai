@@ -321,7 +321,8 @@ export default function ChatPage() {
           >
             {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
           </select>
-          <button type="button" className="hdr-btn" onClick={() => navigate('/profile')} aria-label="Open profile">👤</button>
+          <button type="button" className="hdr-btn" onClick={() => navigate('/blood')} aria-label="Open Blood Network" title="Blood Network">🩸</button>
+          <button type="button" className="hdr-btn" onClick={() => navigate('/profile')} aria-label="Open profile" title="Health Profile">👤</button>
         </div>
       </div>
 

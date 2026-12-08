@@ -125,7 +125,11 @@ export default function BloodPage() {
             <h1>🩸 Blood Request</h1>
             <p>Real-time Socket.io network for {bg} donors within 10km</p>
           </div>
-          <button type="button" className="hdr-btn" onClick={() => navigate('/sos')}>← Back to SOS</button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/sos')}>🚨 SOS</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/chat')}>💬 AI Chat</button>
+            <button type="button" className="hdr-btn" onClick={() => navigate('/profile')}>👤 Profile</button>
+          </div>
         </div>
       </div>
 

@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medi-Sense AI — SDG 3 Hackathon v3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --p:#7C3AED;--pd:#5B21B6;--pl:#8B5CF6;--pp:#EDE9FE;--ppp:#F5F3FF;
+  --s:#2563EB;--sl:#3B82F6;--sp:#EFF6FF;
+  --d:#DC2626;--dd:#991B1B;--dp:#FEE2E2;
+  --g:#059669;--gp:#D1FAE5;
+  --w:#D97706;--wp:#FEF3C7;
+  --r:#E11D48;--rp:#FFE4E6;
+  --bg:#F8FAFC;--sur:#FFFFFF;--brd:#E5E7EB;--brd2:#F3F4F6;
+  --t1:#111827;--t2:#6B7280;--t3:#9CA3AF;
+  --font:'DM Sans',sans-serif;
+  --serif:'DM Serif Display',serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-height:100vh;font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
+.stage{display:flex;align-items:flex-start;gap:44px;max-width:1240px;width:100%}
+.lp{flex:1;color:#fff;padding-top:12px;min-width:240px}
+.lp-ey{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lp-ey span{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;padding:2px 8px;border-radius:9999px;font-size:10px}
+.lp-h1{font-family:var(--serif);font-size:46px;line-height:1.05;margin-bottom:14px}
+.lp-h1 em{font-style:italic;color:#A78BFA}
+.lp-p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:22px}
+.lp-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.lp-f{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;font-size:13px;color:rgba(255,255,255,.8);line-height:1.5}
+.lp-f-ico{flex-shrink:0;font-size:16px;margin-top:1px}
+.lp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lp-chip{padding:4px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:9999px;font-size:11px;font-weight:700;color:rgba(255,255,255,.7)}
+.lp-new{background:rgba(124,58,237,.3);border-color:rgba(167,139,250,.5);color:#C4B5FD}
+.lp-red{background:rgba(225,29,72,.3);border-color:rgba(251,113,133,.5);color:#FDA4AF}
+.pc{display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0}
+.phone{width:385px;height:775px;background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 2px #2a2a2a,0 30px 80px rgba(0,0,0,.55),0 0 100px rgba(124,58,237,.25);position:relative;overflow:hidden}
+.phone::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:114px;height:28px;background:#111;border-radius:0 0 18px 18px;z-index:200}
+.ps{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:var(--bg)}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}
+.sc.on{opacity:1;pointer-events:all}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scr::-webkit-scrollbar{width:3px}
+.scr::-webkit-scrollbar-thumb{background:var(--brd);border-radius:2px}
+/* Forms */
+.fi{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fi label{font-size:10.5px;font-weight:700;color:var(--t2);letter-spacing:.5px;text-transform:uppercase}
+.fi input,.fi select,.fi textarea{border:1.5px solid var(--brd);border-radius:12px;padding:10px 13px;font-family:var(--font);font-size:13px;color:var(--t1);background:var(--sur);outline:none;width:100%;transition:.2s}
+.fi input:focus,.fi select:focus{border-color:var(--pl);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+.fi input::placeholder{color:var(--t3)}
+.fi .hint{font-size:10px;color:var(--t3);margin-top:2px}
+.fi .ferr{font-size:10px;color:var(--d);margin-top:2px;display:none}
+.ph-row{display:flex}
+.ph-pfx{background:var(--brd2);border:1.5px solid var(--brd);border-right:none;border-radius:12px 0 0 12px;padding:10px 10px;font-size:12px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ph-row input{border-radius:0 12px 12px 0;flex:1}
+.btn-p{width:100%;padding:13px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;border-radius:12px;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.35);transition:.2s;letter-spacing:.2px}
+.btn-p:hover{transform:translateY(-1px)}
+.btn-s{width:100%;padding:12px;background:transparent;color:var(--p);border:1.5px solid var(--pp);border-radius:12px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-s:hover{background:var(--ppp);border-color:var(--pl)}
+.btn-red{width:100%;padding:12px;background:linear-gradient(135deg,var(--r),#BE123C);color:#fff;border:none;border-radius:12px;font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(225,29,72,.3);transition:.2s}
+.btn-red:hover{transform:translateY(-1px)}
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0}
+.divider span{font-size:11px;color:var(--t3);font-weight:600;white-space:nowrap}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--brd)}
+.shdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:46px 14px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.shdr-bk{width:32px;height:32px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;font-weight:900;flex-shrink:0}
+.shdr-t{flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff}
+.shdr-a{width:32px;height:32px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:6px}
+.lx{width:28px;height:28px;background:rgba(255,255,255,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:900}
+.lm{font-size:17px;font-weight:900;color:#fff;letter-spacing:1.5px}
+.ls{font-size:17px;font-weight:900;color:#93C5FD;letter-spacing:1.5px}
+.ldot{width:6px;height:6px;border-radius:50%;background:#10B981;border:2px solid #fff;margin-left:2px;animation:pdot 1.5s infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.4}}
+/* Splash */
+#sc-splash{background:linear-gradient(170deg,#4C1D95,#6D28D9 40%,#1D4ED8)}
+.spi{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:36px 24px;text-align:center}
+.sp-x{width:86px;height:86px;background:rgba(255,255,255,.15);border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:16px;animation:spop .6s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+@keyframes spop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.sp-m{font-size:44px;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;animation:fup .5s .1s ease both}
+.sp-s{font-size:44px;font-weight:900;color:#93C5FD;letter-spacing:4px;line-height:1.15;margin-bottom:4px;animation:fup .5s .15s ease both}
+.sp-tag{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:2px;font-weight:700;animation:fup .5s .2s ease both}
+.sp-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;margin:16px 0 24px;animation:fup .5s .25s ease both}
+@keyframes fup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.sp-btns{width:100%;display:flex;flex-direction:column;gap:10px;animation:fup .5s .35s ease both}
+.sp-login{padding:14px;background:#fff;color:var(--pd);border:none;border-radius:14px;font-family:var(--font);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:.2s}
+.sp-login:hover{transform:translateY(-1px)}
+.sp-signup{padding:13px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:14px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.sp-signup:hover{background:rgba(255,255,255,.2)}
+.sp-dem{padding:10px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.18);border-radius:14px;font-family:var(--font);font-size:13px;cursor:pointer;transition:.2s}
+.sp-dem:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.sp-sdg{margin-top:16px;font-size:11px;color:rgba(255,255,255,.5);font-weight:600;animation:fup .5s .4s ease both}
+.sp-sdg strong{color:rgba(255,255,255,.8)}
+/* Auth */
+#sc-signup,#sc-login{background:var(--bg)}
+.auth-hdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:46px 20px 24px;text-align:center;flex-shrink:0}
+.auth-hdr .logo{justify-content:center;margin-bottom:10px}
+.auth-hdr h2{font-size:20px;font-weight:900;color:#fff;margin-bottom:3px}
+.auth-hdr p{font-size:12px;color:rgba(255,255,255,.7)}
+.auth-body{padding:16px 17px 28px}
+.auth-sec{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;margin-top:4px;display:flex;align-items:center;gap:6px}
+.auth-sec::after{content:'';flex:1;height:1px;background:var(--brd)}
+.gc{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #FCD34D;border-radius:14px;padding:12px;margin-bottom:12px}
+.gc-t{font-size:12px;font-weight:800;color:#92400E;margin-bottom:3px}
+.gc-d{font-size:11px;color:#B45309;line-height:1.5;margin-bottom:10px}
+.auth-sw{text-align:center;margin-top:12px;font-size:12px;color:var(--t2)}
+.auth-sw a{color:var(--p);font-weight:700;cursor:pointer}
+/* SOS */
+#sc-sos{background:#fff;overflow-y:auto}
+.sos-grad{background:linear-gradient(180deg,#4C1D95 0%,#7C3AED 30%,#C4B5FD 70%,#F8FAFC 100%);padding:46px 18px 20px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.upill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:6px 14px;margin:8px 0;cursor:pointer;transition:.2s}
+.upill:hover{background:rgba(255,255,255,.26)}
+.up-av{width:26px;height:26px;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:900;flex-shrink:0}
+.up-nm{font-size:12px;font-weight:800;color:#fff}
+.up-rk{font-size:10px;color:rgba(255,255,255,.75)}
+.ga-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:7px 12px;margin-bottom:8px;width:100%;display:flex;align-items:center;gap:8px}
+.ga-ico{font-size:16px}
+.ga-txt{font-size:11px;color:rgba(255,255,255,.9);font-weight:600;line-height:1.4}
+.rb{background:rgba(220,38,38,.22);border:1.5px solid rgba(220,38,38,.45);border-radius:12px;padding:8px 13px;margin-bottom:10px;width:100%}
+.rb-t{font-size:11px;color:#fff;font-weight:700;line-height:1.5}
+.sos-hd{font-size:22px;font-weight:900;color:#fff;text-align:center;margin:6px 0 2px}
+.sos-sd{font-size:13px;color:rgba(255,255,255,.8);text-align:center;margin-bottom:14px}
+.sos-wr{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.sos-gw{position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.5) 0%,transparent 70%);animation:sgw 1.6s ease infinite}
+@keyframes sgw{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.2);opacity:.9}}
+.sos-btn{width:196px;height:196px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#B91C1C);border:6px solid rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 28px rgba(220,38,38,.5),0 0 0 16px rgba(220,38,38,.1);animation:spls 1.8s ease infinite;position:relative;z-index:1;user-select:none;transition:.1s}
+.sos-btn:active{transform:scale(.94)!important}
+@keyframes spls{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.sos-ic{font-size:44px;line-height:1}
+.sos-lb{font-size:27px;font-weight:900;color:#fff;letter-spacing:3px}
+.sos-hint{font-size:11px;color:var(--t2);text-align:center;padding:0 16px;margin-bottom:10px}
+/* Blood Need Button on SOS screen */
+.blood-need-btn{margin:0 14px 10px;padding:12px;border-radius:12px;border:2px solid #E11D48;background:rgba(225,29,72,.06);text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.blood-need-btn:hover{background:rgba(225,29,72,.12)}
+.bnb-ico{font-size:18px}
+.bnb-txt{font-size:13px;font-weight:800;color:#E11D48}
+.bnb-sub{font-size:10px;color:var(--t2);margin-top:1px}
+.qdl{padding:0 14px 8px;width:100%}
+.qdl-t{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.qdl-r{display:flex;gap:8px}
+.qb{flex:1;padding:9px 3px;background:#fff;border:2px solid var(--brd);border-radius:11px;text-align:center;cursor:pointer;transition:.15s}
+.qb:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.qb-n{font-size:17px;font-weight:900}.qb-l{font-size:9px;color:var(--t2);font-weight:700;margin-top:1px}
+.qbr .qb-n{color:var(--d)}.qbb .qb-n{color:var(--s)}.qbw .qb-n{color:var(--w)}
+.nem{margin:4px 14px 8px;padding:12px;border-radius:9999px;border:2px solid var(--p);background:rgba(124,58,237,.07);text-align:center;cursor:pointer;font-size:13px;font-weight:800;color:var(--p);transition:.2s}
+.nem:hover{background:var(--p);color:#fff}
+.sos-dc{font-size:9.5px;color:var(--t3);text-align:center;padding:0 18px 12px;line-height:1.5}
+/* Calling overlay */
+.cov{position:absolute;inset:0;background:rgba(109,7,26,.97);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:100;padding:22px;animation:cfi .3s ease;overflow-y:auto}
+.cov.on{display:flex}
+@keyframes cfi{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.cring{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:30px;animation:crp 1s ease infinite;margin-bottom:12px;flex-shrink:0}
+@keyframes crp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}70%{box-shadow:0 0 0 20px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.cttl{font-size:18px;font-weight:900;color:#fff;margin-bottom:2px;text-align:center}
+.cnm{font-size:14px;color:rgba(255,255,255,.85);font-weight:700;text-align:center}
+.cph{font-size:11px;color:rgba(255,255,255,.6);font-family:var(--mono);margin-bottom:12px;text-align:center}
+.chc{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:12px;width:100%;max-width:280px;text-align:center;margin-bottom:10px}
+.chc-ic{font-size:26px;margin-bottom:4px}
+.chc-nm{font-size:13px;font-weight:800;color:#fff}
+.chc-ar{font-size:10.5px;color:rgba(255,255,255,.7);margin-top:2px}
+.chc-ds{font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;font-family:var(--mono)}
+.sms-ok{background:rgba(5,150,105,.22);border:1px solid rgba(5,150,105,.5);border-radius:12px;padding:9px 12px;width:100%;max-width:280px;margin-bottom:10px}
+.sms-ok-t{font-size:11px;font-weight:800;color:#A7F3D0;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.sms-ok-b{font-size:10.5px;color:rgba(255,255,255,.8);line-height:1.5}
+.cpa{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:9px 12px;width:100%;max-width:280px;margin-bottom:10px;display:none}
+.cpa-t{font-size:9.5px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:3px}
+.cpa-b{font-size:10px;color:rgba(255,255,255,.75);line-height:1.5}
+.end-btn{background:#fff;color:var(--d);border:none;border-radius:9999px;padding:10px 28px;font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.end-btn:hover{transform:scale(1.04)}
+/* Blood Donation Screen */
+#sc-blood{background:var(--bg)}
+.blood-hdr{background:linear-gradient(135deg,#9F1239,#E11D48);padding:46px 14px 20px;flex-shrink:0}
+.blood-hdr-inner{display:flex;align-items:center;gap:10px}
+.blood-hdr-bk{width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;font-weight:900;flex-shrink:0}
+.blood-hdr-t{flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff}
+.blood-body{padding:14px 14px 28px}
+.blood-alert{background:linear-gradient(135deg,#FFF1F2,#FFE4E6);border:2px solid #FECDD3;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
+.ba-ico{font-size:36px;margin-bottom:6px}
+.ba-nm{font-size:16px;font-weight:900;color:#9F1239;margin-bottom:2px}
+.ba-bg{display:inline-block;background:#E11D48;color:#fff;font-size:14px;font-weight:900;padding:3px 14px;border-radius:9999px;margin-bottom:6px}
+.ba-msg{font-size:11.5px;color:#9F1239;line-height:1.6}
+.blood-donors{margin-bottom:14px}
+.bd-t{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.donor-card{background:#fff;border:1px solid var(--brd);border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.dc-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#E11D48,#9F1239);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:900;flex-shrink:0}
+.dc-info{flex:1;min-width:0}
+.dc-nm{font-size:12.5px;font-weight:800;color:var(--t1)}
+.dc-bg{font-size:11px;color:var(--d);font-weight:700}
+.dc-dist{font-size:10px;color:var(--t3)}
+.dc-status{font-size:10px;font-weight:800;padding:3px 8px;border-radius:9999px}
+.ds-coming{background:#D1FAE5;color:#065F46}
+.ds-pending{background:var(--wp);color:#92400E}
+.ds-stopped{background:var(--brd2);color:var(--t3)}
+.help-btn{padding:6px 12px;background:linear-gradient(135deg,#E11D48,#9F1239);color:#fff;border:none;border-radius:9999px;font-family:var(--font);font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;transition:.15s}
+.help-btn:hover{transform:scale(1.04)}
+.help-btn.done{background:var(--brd2);color:var(--t3);cursor:default}
+.blood-sent{background:var(--gp);border:1px solid #A7F3D0;border-radius:12px;padding:11px 13px;text-align:center;margin-bottom:12px;display:none}
+.bs-t{font-size:12px;font-weight:800;color:#065F46;margin-bottom:2px}
+.bs-s{font-size:11px;color:#059669}
+/* Chat */
+#sc-chat{background:var(--bg)}
+.ptb{background:var(--pp);border-bottom:1px solid #DDD6FE;padding:7px 12px;display:none;align-items:center;gap:8px;flex-shrink:0;cursor:pointer}
+.ptb:hover{background:#DDD6FE}
+.ptb-av{width:28px;height:28px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:900;flex-shrink:0}
+.ptb-info{flex:1;min-width:0}
+.ptb-nm{font-size:11.5px;font-weight:800;color:var(--pd)}
+.ptb-cn{font-size:10px;color:var(--pl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptb-rk{font-size:10px;font-weight:800;padding:3px 8px;border-radius:9999px;flex-shrink:0}
+.rH{background:var(--dp);color:var(--dd)}.rM{background:var(--wp);color:#92400E}.rL{background:var(--gp);color:#065F46}
+.msgs{flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:2px;scroll-behavior:smooth}
+.msgs::-webkit-scrollbar{width:3px}
+.msgs::-webkit-scrollbar-thumb{background:var(--brd);border-radius:2px}
+.mr{display:flex;gap:6px;padding:3px 10px;align-items:flex-end;animation:mp .3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes mp{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mr.ur{flex-direction:row-reverse}
+.av{width:27px;height:27px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.av-ai{background:var(--p);color:#fff}.av-u{background:var(--sp);border:1px solid var(--brd)}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.65}
+.bai{background:#fff;border:1px solid var(--brd);border-bottom-left-radius:4px;color:var(--t1);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.bu{background:var(--s);color:#fff;border-bottom-right-radius:4px}
+.bts{font-size:9.5px;margin-top:4px}
+.bai .bts{color:var(--t3)}.bu .bts{color:rgba(255,255,255,.55);text-align:right}
+/* Image preview in bubble */
+.img-prev{max-width:180px;border-radius:10px;margin-bottom:6px;display:block}
+/* Triad */
+.triad-wrap{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.triad{border-radius:10px;padding:8px 10px;border:1px solid}
+.triad-t{font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.triad-b{font-size:11.5px;line-height:1.6;color:var(--t1)}
+.triad-b li{margin-left:14px;margin-top:2px}
+.tH{background:var(--dp);border-color:#FECACA}.tH .triad-t{color:var(--dd)}
+.tM{background:var(--wp);border-color:#FDE68A}.tM .triad-t{color:#92400E}
+.tL{background:var(--gp);border-color:#A7F3D0}.tL .triad-t{color:#065F46}
+.tInfo{background:#EFF6FF;border-color:#BFDBFE}.tInfo .triad-t{color:var(--s)}
+.tTips{background:var(--ppp);border-color:#C4B5FD}.tTips .triad-t{color:var(--pd)}
+.ub{border-radius:6px;padding:4px 8px;margin-bottom:6px}
+.uH{background:rgba(220,38,38,.1);color:var(--d)}.uM{background:rgba(217,119,6,.1);color:var(--w)}.uL{background:rgba(5,150,105,.1);color:var(--g)}
+.ub span{font-size:10px;font-weight:800;letter-spacing:.5px}
+.ha{background:var(--dp);border:1.5px solid var(--d);border-radius:11px;padding:9px 12px;margin:4px 10px;animation:mp .3s ease both}
+.ha-t{font-size:11px;font-weight:800;color:var(--dd);margin-bottom:3px}
+.ha-b{font-size:10.5px;color:var(--dd);line-height:1.5}
+.sn{display:flex;justify-content:center;padding:4px 10px}
+.sn-i{background:var(--dp);border:1.5px solid var(--d);border-radius:11px;padding:9px 14px;text-align:center;cursor:pointer;max-width:220px;transition:.15s}
+.sn-i:hover .sn-t,.sn-i:hover .sn-s{color:#fff}
+.sn-i:hover{background:var(--d)}
+.sn-t{font-size:11px;font-weight:800;color:var(--dd);margin-bottom:2px}
+.sn-s{font-size:10px;color:var(--dd)}
+.tr{display:none;gap:6px;padding:3px 10px;align-items:flex-end}
+.tr.on{display:flex;animation:mp .3s ease both}
+.tbub{background:#fff;border:1px solid var(--brd);border-radius:14px;border-bottom-left-radius:4px;padding:9px 12px;display:flex;align-items:center;gap:5px}
+.td{width:5px;height:5px;background:var(--t3);border-radius:50%;animation:tdb 1.4s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdb{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+.qpw{padding:7px 10px 3px;flex-shrink:0}
+.qpl{font-size:9.5px;font-weight:700;color:var(--t3);letter-spacing:.5px;margin-bottom:5px}
+.qpcs{display:flex;flex-wrap:wrap;gap:5px}
+.qpc{padding:5px 10px;background:var(--pp);border:1px solid #C4B5FD;border-radius:9999px;font-size:10.5px;font-weight:700;color:var(--pd);cursor:pointer;transition:.15s}
+.qpc:hover{background:var(--p);color:#fff;border-color:var(--p)}
+/* Input dock — updated with image + voice */
+.idock{padding:6px 10px 9px;background:#fff;border-top:1px solid var(--brd);flex-shrink:0}
+.irow{display:flex;gap:5px;align-items:flex-end;margin-bottom:4px}
+.sosm{width:34px;height:34px;border-radius:50%;background:var(--d);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(220,38,38,.3);transition:.15s}
+.sosm:hover{transform:scale(1.08)}
+.ci{flex:1;background:var(--bg);border:1.5px solid var(--brd);border-radius:11px;padding:8px 10px;font-family:var(--font);font-size:12.5px;color:var(--t1);outline:none;resize:none;min-height:36px;max-height:68px;line-height:1.45;transition:.15s}
+.ci:focus{border-color:#C4B5FD}
+.ci::placeholder{color:var(--t3)}
+.sb{width:34px;height:34px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.35);transition:.15s;border:none}
+.sb:hover{background:var(--pd);transform:scale(1.06)}
+.sb:disabled{background:var(--t3);box-shadow:none;cursor:default;transform:none}
+/* Media input row */
+.media-row{display:flex;gap:6px;align-items:center;padding:3px 0 2px}
+.media-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--bg);border:1.5px solid var(--brd);border-radius:9999px;font-family:var(--font);font-size:11px;font-weight:700;color:var(--t2);cursor:pointer;transition:.15s}
+.media-btn:hover{border-color:var(--pl);color:var(--pd);background:var(--pp)}
+.media-btn.recording{background:var(--dp);border-color:var(--d);color:var(--dd);animation:recpulse 1s infinite}
+@keyframes recpulse{0%,100%{opacity:1}50%{opacity:.6}}
+.img-preview-wrap{position:relative;display:inline-block;margin:4px 0}
+.img-preview-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;border:2px solid var(--brd)}
+.img-preview-rm{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--d);color:#fff;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900}
+.cft{font-size:9.5px;color:var(--t3);text-align:center;margin-top:2px}
+/* Follow-up row */
+.fup-row{display:flex;flex-wrap:wrap;gap:5px;padding:4px 10px 6px}
+.fup-btn{padding:5px 10px;background:#fff;border:1.5px solid var(--brd);border-radius:9999px;font-size:10.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.15s}
+.fup-btn:hover{border-color:var(--pl);color:var(--pd);background:var(--ppp)}
+/* Profile */
+#sc-profile{background:var(--bg)}
+.pb{padding:13px 13px 28px}
+.pavc{display:flex;align-items:center;gap:13px;background:#fff;border-radius:16px;padding:13px;margin-bottom:10px;border:1px solid var(--brd)}
+.pavc-c{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900;flex-shrink:0}
+.pac-nm{font-size:17px;font-weight:900;color:var(--t1)}
+.pac-sb{font-size:12px;color:var(--t2);margin-top:2px}
+.pac-rk{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;font-size:10.5px;font-weight:800;margin-top:5px}
+.pcard{background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;border:1px solid var(--brd)}
+.pc-t{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.pc-sr{display:flex;gap:8px;margin-bottom:9px}
+.pc-s{flex:1;background:var(--bg);border-radius:8px;padding:9px;text-align:center;border:1px solid var(--brd)}
+.pc-sv{font-size:18px;font-weight:900;color:var(--p)}
+.pc-sl{font-size:9.5px;color:var(--t3);font-weight:600;margin-top:1px}
+.gsec{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #FCD34D;border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.gs-t{font-size:10px;font-weight:800;color:#92400E;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.gs-card{display:flex;align-items:center;gap:10px}
+.gs-ico{width:38px;height:38px;border-radius:50%;background:var(--w);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.gs-nm{font-size:13px;font-weight:800;color:#92400E}
+.gs-ph{font-size:12px;color:#B45309;font-family:var(--mono);margin-top:2px}
+.gs-sms{font-size:10px;font-weight:700;background:#FDE68A;color:#92400E;padding:2px 8px;border-radius:9999px;margin-top:4px;display:inline-block}
+/* Blood need card in profile */
+.blood-need-card{background:linear-gradient(135deg,#FFF1F2,#FFE4E6);border:2px solid #FECDD3;border-radius:14px;padding:13px;margin-bottom:10px}
+.bnc-t{font-size:10px;font-weight:800;color:#9F1239;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.bnc-info{font-size:11.5px;color:#9F1239;margin-bottom:10px;line-height:1.5}
+.bnc-btn{padding:10px;background:linear-gradient(135deg,#E11D48,#9F1239);color:#fff;border:none;border-radius:10px;font-family:var(--font);font-size:12px;font-weight:800;cursor:pointer;width:100%;transition:.2s}
+.bnc-btn:hover{transform:translateY(-1px)}
+.bnc-btn.active{background:linear-gradient(135deg,#065F46,#059669)}
+.bnc-cancel{padding:8px;background:transparent;color:var(--d);border:1.5px solid var(--d);border-radius:10px;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;width:100%;margin-top:6px;transition:.2s}
+.bnc-cancel:hover{background:var(--dp)}
+.ct{display:inline-flex;align-items:center;padding:3px 9px;border-radius:9999px;font-size:10.5px;font-weight:700;margin:2px}
+.ctd{background:var(--dp);color:var(--dd)}
+.hi{padding:8px 0;border-bottom:1px solid var(--brd2);display:flex;align-items:flex-start;gap:9px}
+.hi:last-child{border-bottom:none}
+.hid{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.hidH{background:var(--d)}.hidM{background:var(--w)}.hidL{background:var(--g)}
+.hi-t{font-size:11.5px;font-weight:700;color:var(--t1)}
+.hi-d{font-size:9.5px;color:var(--t3);margin-top:1px}
+.hi-n{font-size:10.5px;color:var(--t2);margin-top:2px;line-height:1.4}
+.mt{display:inline-flex;align-items:center;background:var(--sp);border:1px solid #BFDBFE;border-radius:9999px;padding:3px 9px;font-size:10.5px;font-weight:700;color:var(--s);margin:2px}
+.mtx{cursor:pointer;color:var(--t3);font-size:11px;margin-left:3px}
+.lob{width:100%;padding:11px;background:transparent;border:1.5px solid var(--brd);border-radius:12px;font-family:var(--font);font-size:13px;font-weight:700;color:var(--t3);cursor:pointer;margin-top:4px;transition:.2s}
+.lob:hover{border-color:var(--d);color:var(--d)}
+/* Onboard */
+#sc-onboard{background:var(--bg)}
+.ob-body{padding:14px 14px 28px}
+.ob-sec{margin-bottom:13px}
+.ob-sl{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.ob-sl::after{content:'';flex:1;height:1px;background:var(--brd)}
+.cg{display:flex;flex-wrap:wrap;gap:6px}
+.cc{padding:6px 10px;background:var(--bg);border:1.5px solid var(--brd);border-radius:9999px;font-size:11px;font-weight:700;color:var(--t2);cursor:pointer;transition:.15s;user-select:none}
+.cc.sel{background:var(--pp);border-color:var(--pl);color:var(--pd)}
+.mr2{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+/* Donor willingness card in chat */
+.donor-cta{background:linear-gradient(135deg,#FFF1F2,#FFE4E6);border:2px solid #FECDD3;border-radius:12px;padding:10px 12px;margin:4px 10px;animation:mp .3s ease both}
+.donor-cta-t{font-size:12px;font-weight:800;color:#9F1239;margin-bottom:4px}
+.donor-cta-s{font-size:11px;color:#BE123C;line-height:1.5;margin-bottom:8px}
+.donor-cta-btns{display:flex;gap:6px}
+.dct-yes{flex:1;padding:8px;background:linear-gradient(135deg,#E11D48,#9F1239);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:11.5px;font-weight:800;cursor:pointer}
+.dct-no{flex:1;padding:8px;background:#fff;color:var(--t2);border:1.5px solid var(--brd);border-radius:8px;font-family:var(--font);font-size:11.5px;font-weight:700;cursor:pointer}
+/* Toast */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-radius:12px;padding:11px 17px;font-size:12px;font-weight:700;max-width:320px;text-align:center;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.hide{opacity:0;transform:translateX(-50%) translateY(8px)}
+/* Nav */
+.nsw{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.nsb{padding:6px 11px;border-radius:9999px;border:none;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;transition:.2s;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.nsb.on{background:#fff;color:var(--pd)}
+@media(max-width:860px){.stage{flex-direction:column;align-items:center}.lp{text-align:center}.lp-chips,.lp-feats{margin:0 auto 18px;max-width:380px}}
+@media(max-width:420px){.phone{width:350px;height:730px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- LEFT PANEL -->
+  <div class="lp">
+    <div class="lp-ey">SDG 3 Hackathon · Chennai <span>✦ v3 — Full Features</span></div>
+    <h1 class="lp-h1">MEDI<em>SENSE</em><br>AI</h1>
+    <p class="lp-p">Complete emergency health platform. One tap calls the nearest hospital, alerts your guardian, matches blood donors, analyses symptom photos and understands your voice — all powered by Claude AI.</p>
+    <div class="lp-feats">
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('profile')"><span class="lp-f-ico">🧠</span><div><strong>Persistent Patient Memory</strong> — past emergencies, conditions &amp; medications inform every AI response forever</div></div>
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('blood')"><span class="lp-f-ico">🩸</span><div><strong>Blood Donation Network</strong> — "I need blood" broadcasts to matching blood-group users; donors click "I'll help" to confirm</div></div>
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('chat')"><span class="lp-f-ico">📸</span><div><strong>Image Symptom Analysis</strong> — upload a photo of a wound, rash or injury; AI describes findings and first-aid steps</div></div>
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('chat')"><span class="lp-f-ico">🎙️</span><div><strong>Voice Input</strong> — speak your symptoms in English; Web Speech API transcribes and sends automatically</div></div>
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('sos')"><span class="lp-f-ico">🚨</span><div><strong>SOS + Guardian SMS</strong> — GPS → nearest hospital call + WhatsApp alert with full patient history to guardian</div></div>
+      <div class="lp-f" style="cursor:pointer" onclick="featureNav('signup')"><span class="lp-f-ico">🔐</span><div><strong>Auth + Health Profile</strong> — signup/login with Indian phone; profile persists across all sessions</div></div>
+    </div>
+    <div class="lp-chips">
+      <span class="lp-chip">React Native</span><span class="lp-chip">Expo</span>
+      <span class="lp-chip lp-new">Claude Sonnet 4</span>
+      <span class="lp-chip lp-red">Blood Network</span>
+      <span class="lp-chip lp-new">Image Analysis</span>
+      <span class="lp-chip lp-new">Voice Input</span>
+      <span class="lp-chip">Guardian SMS</span>
+      <span class="lp-chip">AsyncStorage</span>
+    </div>
+  </div>
+
+  <!-- PHONE MOCKUP -->
+  <div class="pc">
+    <div class="phone">
+      <div class="ps">
+
+        <!-- CALLING OVERLAY -->
+        <div class="cov" id="cov">
+          <div class="cring">📞</div>
+          <div class="cttl">Connecting to Hospital…</div>
+          <div class="cnm" id="cnm"></div>
+          <div class="cph" id="cph"></div>
+          <div class="chc">
+            <div class="chc-ic">🏥</div>
+            <div class="chc-nm" id="chn"></div>
+            <div class="chc-ar" id="cha"></div>
+            <div class="chc-ds" id="chd"></div>
+          </div>
+          <div class="sms-ok" id="smsok" style="display:none">
+            <div class="sms-ok-t">✅ Guardian Notified via WhatsApp/SMS</div>
+            <div class="sms-ok-b" id="smsbody"></div>
+          </div>
+          <div class="cpa" id="cpa">
+            <div class="cpa-t">🚨 MEDICAL ALERT FOR HOSPITAL</div>
+            <div class="cpa-b" id="cpab"></div>
+          </div>
+          <button class="end-btn" onclick="endCall()">✕ End Call</button>
+        </div>
+
+        <!-- SPLASH -->
+        <div class="sc on" id="sc-splash">
+          <div class="spi">
+            <div class="sp-x">✚</div>
+            <div class="sp-m">MEDI</div>
+            <div class="sp-s">SENSE</div>
+            <div class="sp-tag">YOUR AI HEALTH GUARDIAN</div>
+            <div class="sp-desc">Emergency triage by Claude AI. SOS calls the nearest hospital, alerts your family, finds blood donors — all in seconds.</div>
+            <div class="sp-btns">
+              <button class="sp-login" onclick="go('login')">Login to My Account</button>
+              <button class="sp-signup" onclick="go('signup')">Create Free Account</button>
+              <button class="sp-dem" onclick="demoLogin()">🚀 Demo Login (skip auth)</button>
+            </div>
+            <div class="sp-sdg">🌍 <strong>SDG Goal 3</strong> · Good Health &amp; Well-Being · Chennai 2025</div>
+          </div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div class="sc" id="sc-signup">
+          <div class="auth-hdr">
+            <div class="logo" style="justify-content:center;margin-bottom:10px"><div class="lx">✚</div><div class="lm">MEDI</div><div class="ls">SENSE</div></div>
+            <h2>Create Account</h2>
+            <p>Save your health profile &amp; enable all features</p>
+          </div>
+          <div class="scr"><div class="auth-body">
+            <div class="auth-sec">👤 Basic Info</div>
+            <div class="fi"><label>Full Name *</label><input id="su-name" placeholder="e.g. Arjun Kumar" maxlength="60"></div>
+            <div style="display:flex;gap:8px">
+              <div class="fi" style="flex:1"><label>Age *</label><input id="su-age" type="number" placeholder="Age" min="1" max="120"></div>
+              <div class="fi" style="flex:1"><label>Gender</label><select id="su-gender"><option value="">—</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            </div>
+            <div class="fi"><label>Blood Group *</label><select id="su-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+            <div class="auth-sec">📱 Your Phone</div>
+            <div class="fi">
+              <label>Mobile Number (India) *</label>
+              <div class="ph-row"><div class="ph-pfx">🇮🇳 +91</div><input id="su-phone" type="tel" placeholder="98765 43210" maxlength="10" oninput="onlyNum(this)"></div>
+              <div class="hint">10-digit Indian mobile number</div>
+              <div class="ferr" id="su-ph-err">Enter a valid 10-digit number</div>
+            </div>
+            <div class="auth-sec">🛡️ Guardian Contact</div>
+            <div class="gc">
+              <div class="gc-t">🛡️ Why we need this?</div>
+              <div class="gc-d">On SOS, a WhatsApp/SMS alert is sent instantly to your guardian: "Arjun is in emergency and is being taken to Apollo Hospital."</div>
+              <div class="fi" style="margin-bottom:8px"><label>Guardian Name *</label><input id="su-gname" placeholder="e.g. Mother, Father, Spouse" maxlength="50"></div>
+              <div class="fi" style="margin-bottom:0">
+                <label>Guardian Mobile (India) *</label>
+                <div class="ph-row"><div class="ph-pfx">🇮🇳 +91</div><input id="su-gphone" type="tel" placeholder="98765 43210" maxlength="10" oninput="onlyNum(this)"></div>
+                <div class="hint">Alert is sent here on every emergency</div>
+                <div class="ferr" id="su-gph-err">Enter a valid 10-digit number</div>
+              </div>
+            </div>
+            <div class="auth-sec">🔒 Password</div>
+            <div class="fi"><label>Password *</label><input id="su-pass" type="password" placeholder="Min 6 characters"></div>
+            <div class="fi"><label>Confirm Password *</label><input id="su-cpass" type="password" placeholder="Repeat password"><div class="ferr" id="su-pe">Passwords do not match</div></div>
+            <div class="divider"><span>or</span></div>
+            <button class="btn-p" onclick="doSignup()">Create Account &amp; Continue →</button>
+            <div class="auth-sw">Already have an account? <a onclick="go('login')">Log in</a></div>
+          </div></div>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="sc" id="sc-login">
+          <div class="auth-hdr">
+            <div class="logo" style="justify-content:center;margin-bottom:10px"><div class="lx">✚</div><div class="lm">MEDI</div><div class="ls">SENSE</div></div>
+            <h2>Welcome Back</h2>
+            <p>Log in to access your full health profile</p>
+          </div>
+          <div class="scr"><div class="auth-body">
+            <div class="fi">
+              <label>Mobile Number (India) *</label>
+              <div class="ph-row"><div class="ph-pfx">🇮🇳 +91</div><input id="li-phone" type="tel" placeholder="98765 43210" maxlength="10" oninput="onlyNum(this)"></div>
+            </div>
+            <div class="fi"><label>Password *</label><input id="li-pass" type="password" placeholder="Your password"><div class="ferr" id="li-err">Phone or password is incorrect</div></div>
+            <button class="btn-p" onclick="doLogin()" style="margin-top:6px">Log In</button>
+            <div class="divider"><span>or</span></div>
+            <button class="btn-s" onclick="go('signup')">Create New Account</button>
+            <div class="auth-sw" style="margin-top:12px"><a onclick="demoLogin()">🚀 Demo Login (High-Risk patient)</a></div>
+          </div></div>
+        </div>
+
+        <!-- ONBOARD -->
+        <div class="sc" id="sc-onboard">
+          <div class="shdr"><div class="shdr-bk" onclick="go('sos')">✕</div><div class="shdr-t">Health Profile Setup</div><div class="shdr-a"></div></div>
+          <div class="scr"><div class="ob-body">
+            <div class="ob-sec"><div class="ob-sl">🏥 Existing Conditions</div><div class="cg" id="condGrid"></div></div>
+            <div class="ob-sec"><div class="ob-sl">🚨 Past Emergencies</div><div class="cg" id="emergGrid"></div></div>
+            <div class="ob-sec">
+              <div class="ob-sl">💊 Current Medications</div>
+              <div class="mr2" id="medRow"></div>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <input class="ci" id="medInp" placeholder="e.g. Metformin 500mg" style="min-height:36px;border-radius:8px">
+                <button onclick="addMed()" style="padding:0 12px;background:var(--p);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer">Add</button>
+              </div>
+            </div>
+            <div class="ob-sec"><div class="ob-sl">⚠️ Allergies</div><input class="ci" id="ob-al" placeholder="e.g. Penicillin, Aspirin" style="min-height:36px;border-radius:8px;width:100%"></div>
+            <div class="ob-sec">
+              <div class="ob-sl">🩸 Blood Donation</div>
+              <div style="background:var(--rp);border:1.5px solid #FECDD3;border-radius:10px;padding:10px;font-size:11.5px;color:#9F1239;line-height:1.6">
+                By saving your profile you opt-in to receive blood donation requests from nearby patients with your matching blood group. You can always decline in the app.
+              </div>
+            </div>
+            <button class="btn-p" onclick="saveProfile()">Save Health Profile →</button>
+          </div></div>
+        </div>
+
+        <!-- SOS SCREEN -->
+        <div class="sc" id="sc-sos">
+          <div>
+            <div class="sos-grad">
+              <div class="logo" style="margin-bottom:5px"><div class="lx">✚</div><div class="lm">MEDI</div><div class="ls">SENSE</div><div class="ldot"></div></div>
+              <div class="upill" id="upill" onclick="go('profile')">
+                <div class="up-av" id="upAv">?</div>
+                <div><div class="up-nm" id="upNm">No profile</div><div class="up-rk" id="upRk">Tap to complete</div></div>
+              </div>
+              <div class="ga-pill" id="gaPill" style="display:none">
+                <div class="ga-ico">🛡️</div>
+                <div class="ga-txt" id="gaT">Guardian will be alerted on SOS</div>
+              </div>
+              <div class="rb" id="rb" style="display:none"><div class="rb-t" id="rbT"></div></div>
+              <div class="sos-hd">Emergency?</div>
+              <div class="sos-sd">Help is 1 tap away 🏥</div>
+              <div class="sos-wr">
+                <div class="sos-gw"></div>
+                <div class="sos-btn" id="sosBtn" onclick="handleSOS()"><div class="sos-ic">🚨</div><div class="sos-lb">SOS</div></div>
+              </div>
+              <div class="sos-hint" id="sosHint">Tap to call nearest Chennai hospital</div>
+            </div>
+            <!-- Blood Need Button -->
+            <div class="blood-need-btn" onclick="go('blood')" id="bloodNeedBtn">
+              <div class="bnb-ico">🩸</div>
+              <div><div class="bnb-txt">I Need Blood</div><div class="bnb-sub" id="bloodBtnSub">Broadcast to matching donors nearby</div></div>
+            </div>
+            <div class="qdl"><div class="qdl-t">⚡ Quick Dial</div>
+              <div class="qdl-r">
+                <div class="qb qbr" onclick="simCall('108','Ambulance 108','National',0)"><div class="qb-n">108</div><div class="qb-l">🚑 Ambulance</div></div>
+                <div class="qb qbb" onclick="simCall('100','Police 100','National',0)"><div class="qb-n">100</div><div class="qb-l">🚔 Police</div></div>
+                <div class="qb qbw" onclick="simCall('101','Fire 101','National',0)"><div class="qb-n">101</div><div class="qb-l">🚒 Fire</div></div>
+              </div>
+            </div>
+            <div class="nem" onclick="go('chat')">Not urgent? &nbsp; Chat with Medi-Sense AI →</div>
+            <div class="sos-dc">⚕️ Not a replacement for professional care. Life-threatening? Always call 108.</div>
+          </div>
+        </div>
+
+        <!-- BLOOD DONATION SCREEN -->
+        <div class="sc" id="sc-blood">
+          <div class="blood-hdr">
+            <div class="blood-hdr-inner">
+              <div class="blood-hdr-bk" onclick="go('sos')">←</div>
+              <div class="blood-hdr-t">🩸 Blood Request</div>
+              <div style="width:32px"></div>
+            </div>
+          </div>
+          <div class="scr"><div class="blood-body" id="bloodBody">
+            <!-- Rendered by JS -->
+          </div></div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="sc" id="sc-chat">
+          <div class="shdr">
+            <div class="shdr-bk" onclick="go('sos')">←</div>
+            <div style="flex:1;display:flex;align-items:center;gap:7px;justify-content:center">
+              <div class="logo"><div class="lx">✚</div><div class="lm">MEDI</div><div class="ls">SENSE</div></div>
+              <div class="ldot"></div>
+            </div>
+            <div class="shdr-a" onclick="go('profile')">👤</div>
+          </div>
+          <div class="ptb" id="ptb" onclick="go('profile')">
+            <div class="ptb-av" id="ptbAv">?</div>
+            <div class="ptb-info"><div class="ptb-nm" id="ptbNm">—</div><div class="ptb-cn" id="ptbCn">—</div></div>
+            <div class="ptb-rk" id="ptbRk">—</div>
+          </div>
+          <div class="msgs" id="msgs"></div>
+          <div class="tr" id="tr"><div class="av av-ai">✚</div><div class="tbub"><div class="td"></div><div class="td"></div><div class="td"></div><span style="font-size:10.5px;color:var(--t3);font-style:italic;margin-left:3px">Analysing…</span></div></div>
+          <div id="fupRow" class="fup-row" style="display:none"></div>
+          <div class="qpw" id="qpw">
+            <div class="qpl">Quick start — tap a symptom:</div>
+            <div class="qpcs">
+              <div class="qpc" onclick="sendQ('I have a high fever since yesterday')">🤒 Fever</div>
+              <div class="qpc" onclick="sendQ('Chest tightness and difficulty breathing')">💔 Chest</div>
+              <div class="qpc" onclick="sendQ('Severe stomach pain and nausea')">🤢 Stomach</div>
+              <div class="qpc" onclick="sendQ('Severe headache for a few hours')">🤕 Headache</div>
+              <div class="qpc" onclick="sendQ('Feeling dizzy, blood sugar may be low')">💉 Sugar</div>
+            </div>
+          </div>
+          <!-- Image preview -->
+          <div id="imgPreviewRow" style="padding:4px 10px;display:none">
+            <div class="img-preview-wrap">
+              <img id="imgPreview" class="img-preview-thumb" src="" alt="preview">
+              <div class="img-preview-rm" onclick="clearImage()">✕</div>
+            </div>
+            <div style="font-size:10px;color:var(--t3);margin-top:2px" id="imgPreviewLabel">Image attached</div>
+          </div>
+          <div class="idock">
+            <div class="irow">
+              <div class="sosm" onclick="go('sos')">🚨</div>
+              <textarea class="ci" id="ci" placeholder="Describe your symptoms…" rows="1" onkeydown="ck(event)" oninput="ar(this)"></textarea>
+              <button class="sb" id="sb" onclick="sendMsg()">➤</button>
+            </div>
+            <!-- Media buttons -->
+            <div class="media-row">
+              <button class="media-btn" onclick="triggerImageUpload()" title="Upload symptom photo">📸 <span>Image</span></button>
+              <button class="media-btn" id="voiceBtn" onclick="toggleVoice()" title="Speak your symptoms">🎙️ <span id="voiceBtnTxt">Voice</span></button>
+              <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+            </div>
+            <div class="cft">Powered by Claude AI · Not medical advice</div>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="sc" id="sc-profile">
+          <div class="shdr"><div class="shdr-bk" onclick="go('chat')">←</div><div class="shdr-t">My Health Profile</div><div class="shdr-a" onclick="go('onboard')">✏️</div></div>
+          <div class="scr"><div class="pb" id="pb"></div></div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Nav -->
+    <div class="nsw">
+      <button class="nsb on" id="nsb-splash" onclick="go('splash')">🏠</button>
+      <button class="nsb" id="nsb-login" onclick="go('login')">🔒</button>
+      <button class="nsb" id="nsb-sos" onclick="go('sos')">🚨 SOS</button>
+      <button class="nsb" id="nsb-blood" onclick="go('blood')">🩸</button>
+      <button class="nsb" id="nsb-chat" onclick="go('chat')">💬</button>
+      <button class="nsb" id="nsb-profile" onclick="go('profile')">👤</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hide" id="toast"></div>
+
+<script>
+// ===== STORAGE KEYS =====
+const KA='ms_acc_v4',KS='ms_ses_v4',KP='ms_pat_v4',KC='ms_ch_v4',KL='ms_log_v4',KB='ms_blood_v4';
+
+// ===== STATE =====
+let cur=null,pat=null,chatH=[],sessL=[],busy=false,meds=[],selC=new Set(),selE=new Set();
+let pendingImage=null; // {base64, dataUrl, mimeType}
+let isRecording=false,recognition=null;
+
+// ===== DATA =====
+const HOSPS=[
+  {n:'Apollo Hospitals',a:'Greams Road, Thousand Lights',p:'04428293333',lat:13.0627,lng:80.2530},
+  {n:'MIOT International',a:'Manapakkam',p:'04422492288',lat:13.0090,lng:80.1831},
+  {n:'Fortis Malar Hospital',a:'Gandhi Nagar, Adyar',p:'04424547777',lat:13.0006,lng:80.2571},
+  {n:'Kauvery Hospital',a:'Alwarpet',p:'04428595454',lat:13.0335,lng:80.2534},
+  {n:'Sri Ramachandra Hospital',a:'Porur',p:'04445928657',lat:13.0340,lng:80.1617},
+  {n:'Govt General Hospital',a:'Park Town',p:'04425305000',lat:13.0803,lng:80.2786},
+  {n:'Vijaya Hospital',a:'Vadapalani',p:'04424807777',lat:13.0524,lng:80.2103},
+  {n:'MGM Healthcare',a:'Nelson Manickam Road',p:'04467778000',lat:13.0731,lng:80.2247},
+  {n:'Cloudnine Hospital',a:'T Nagar',p:'18004254647',lat:13.0418,lng:80.2341},
+  {n:'SRM Global Hospital',a:'Potheri',p:'04422251234',lat:13.0067,lng:80.2206},
+];
+
+const CONDS=[
+  {id:'heart',l:'❤️ Heart Disease',r:'HIGH'},{id:'diabetes',l:'💉 Diabetes',r:'HIGH'},
+  {id:'bp',l:'🩺 Hypertension',r:'HIGH'},{id:'asthma',l:'🌬️ Asthma',r:'MEDIUM'},
+  {id:'kidney',l:'🫘 Kidney Disease',r:'HIGH'},{id:'stroke',l:'🧠 Stroke History',r:'HIGH'},
+  {id:'copd',l:'💨 COPD',r:'HIGH'},{id:'thyroid',l:'⚗️ Thyroid',r:'MEDIUM'},
+  {id:'cancer',l:'🔬 Cancer',r:'HIGH'},{id:'epilepsy',l:'⚡ Epilepsy',r:'MEDIUM'},
+  {id:'anemia',l:'🩸 Anemia',r:'LOW'},
+];
+const EMGS=[
+  {id:'mi',l:'🚨 Heart Attack'},{id:'stroke_e',l:'🧠 Stroke'},
+  {id:'seizure',l:'⚡ Seizure'},{id:'surgery',l:'🔪 Major Surgery'},
+  {id:'icu',l:'🏥 ICU Admission'},{id:'accident',l:'🚗 Accident'},
+];
+
+// Simulated donor pool (in real app these come from the backend/DB)
+const MOCK_DONORS=[
+  {name:'Ravi S.',blood:'B+',dist:1.2,phone:'9841000001',status:'pending'},
+  {name:'Meena K.',blood:'B+',dist:2.6,phone:'9841000002',status:'pending'},
+  {name:'Suresh P.',blood:'B+',dist:3.8,phone:'9841000003',status:'pending'},
+  {name:'Kavitha R.',blood:'A+',dist:1.9,phone:'9841000004',status:'pending'},
+  {name:'Arun M.',blood:'O+',dist:0.8,phone:'9841000005',status:'pending'},
+  {name:'Preethi L.',blood:'AB+',dist:4.2,phone:'9841000006',status:'pending'},
+  {name:'Dinesh T.',blood:'A-',dist:5.1,phone:'9841000007',status:'pending'},
+  {name:'Sangeetha V.',blood:'B-',dist:2.3,phone:'9841000008',status:'pending'},
+];
+
+const ALL=['splash','signup','login','onboard','sos','blood','chat','profile'];
+
+// ===== DISTANCE =====
+function haversine(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const e=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return R*2*Math.atan2(Math.sqrt(e),Math.sqrt(1-e));}
+function nearestHosp(lat,lng){return HOSPS.map(h=>({...h,dist:haversine(lat,lng,h.lat,h.lng)})).sort((a,b)=>a.dist-b.dist)[0];}
+
+function ensureDemoSession(){
+  if(cur)return;
+  cur={phone:'9876543210',name:'Arjun Kumar',age:'45',gender:'Male',blood:'B+',guardian:{name:'Priya Kumar (Wife)',phone:'9876543211'},ph:btoa('demo'),createdAt:new Date().toISOString(),sessionCount:5};
+  localStorage.setItem(KS,JSON.stringify(cur));
+  pat={conditions:['heart','bp','diabetes'],emergencies:['mi'],medications:['Aspirin 75mg','Atenolol 50mg','Metformin 500mg'],allergies:'Ibuprofen',riskLevel:'HIGH',updatedAt:new Date().toISOString()};
+  localStorage.setItem(KP+'_9876543210',JSON.stringify(pat));
+  selC.clear();selE.clear();['heart','bp','diabetes'].forEach(id=>selC.add(id));['mi'].forEach(id=>selE.add(id));
+  meds=['Aspirin 75mg','Atenolol 50mg','Metformin 500mg'];renderChips();fillMeds();
+  chatH=[];sessL=[];initChat();updSOS();updBanner();
+}
+function featureNav(id){
+  if(['sos','blood','chat','profile','onboard'].includes(id)&&!cur)ensureDemoSession();
+  go(id);
+}
+// ===== NAVIGATION =====
+function go(id){
+  if(['sos','blood','chat','profile','onboard'].includes(id)&&!cur)ensureDemoSession();
+  ALL.forEach(s=>{
+    document.getElementById('sc-'+s)?.classList.toggle('on',s===id);
+    document.getElementById('nsb-'+s)?.classList.toggle('on',s===id);
+  });
+  if(id==='chat'){scrollM();updBanner();}
+  if(id==='profile')rendProf();
+  if(id==='sos')updSOS();
+  if(id==='blood')renderBloodScreen();
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  renderChips();
+  const ses=localStorage.getItem(KS);
+  if(ses){cur=JSON.parse(ses);loadProfile();go('sos');}
+  else go('splash');
+  initVoice();
+});
+
+function loadProfile(){
+  const rp=localStorage.getItem(KP+'_'+cur.phone);
+  if(rp){pat=JSON.parse(rp);selC.clear();selE.clear();meds=[];
+    (pat.conditions||[]).forEach(id=>selC.add(id));
+    (pat.emergencies||[]).forEach(id=>selE.add(id));
+    meds=pat.medications||[];renderChips();fillMeds();}
+  const rc=localStorage.getItem(KC+'_'+cur.phone);if(rc)chatH=JSON.parse(rc);
+  const rl=localStorage.getItem(KL+'_'+cur.phone);if(rl)sessL=JSON.parse(rl);
+  initChat();updSOS();updBanner();
+}
+
+// ===== AUTH =====
+function onlyNum(el){el.value=el.value.replace(/\D/g,'');}
+function validPh(n){return /^[6-9]\d{9}$/.test(n.replace(/\s/g,''));}
+
+function doSignup(){
+  const nm=document.getElementById('su-name').value.trim();
+  const age=document.getElementById('su-age').value.trim();
+  const gen=document.getElementById('su-gender').value;
+  const bl=document.getElementById('su-blood').value;
+  const ph=document.getElementById('su-phone').value.trim();
+  const gn=document.getElementById('su-gname').value.trim();
+  const gp=document.getElementById('su-gphone').value.trim();
+  const pw=document.getElementById('su-pass').value;
+  const cp=document.getElementById('su-cpass').value;
+  let ok=true;
+  const pe=document.getElementById('su-ph-err');if(!validPh(ph)){pe.style.display='block';ok=false;}else pe.style.display='none';
+  const ge=document.getElementById('su-gph-err');if(!validPh(gp)){ge.style.display='block';ok=false;}else ge.style.display='none';
+  const ppe=document.getElementById('su-pe');if(pw!==cp||pw.length<6){ppe.style.display='block';ok=false;}else ppe.style.display='none';
+  if(!nm||!age){alert('Please fill in name and age');return;}
+  if(!bl){alert('Blood group is required for the donation network');return;}
+  if(!gn){alert('Please enter guardian name');return;}
+  if(!ok)return;
+  const acc=JSON.parse(localStorage.getItem(KA)||'{}');
+  if(acc[ph]){alert('Account exists. Please log in.');go('login');return;}
+  const account={phone:ph,name:nm,age,gender:gen,blood:bl,guardian:{name:gn,phone:gp},ph:btoa(pw),createdAt:new Date().toISOString(),sessionCount:0};
+  acc[ph]=account;localStorage.setItem(KA,JSON.stringify(acc));
+  cur=account;localStorage.setItem(KS,JSON.stringify(cur));
+  pat=null;chatH=[];sessL=[];selC.clear();selE.clear();meds=[];renderChips();
+  toast('✅ Account created! Welcome, '+nm.split(' ')[0]+'!');
+  go('onboard');initChat();
+}
+
+function doLogin(){
+  const ph=document.getElementById('li-phone').value.trim();
+  const pw=document.getElementById('li-pass').value;
+  const err=document.getElementById('li-err');
+  const acc=JSON.parse(localStorage.getItem(KA)||'{}');
+  const a=acc[ph];
+  if(!a||a.ph!==btoa(pw)){err.style.display='block';return;}
+  err.style.display='none';
+  a.sessionCount=(a.sessionCount||0)+1;a.lastLogin=new Date().toISOString();
+  acc[ph]=a;localStorage.setItem(KA,JSON.stringify(acc));
+  cur=a;localStorage.setItem(KS,JSON.stringify(cur));
+  loadProfile();toast('👋 Welcome back, '+a.name.split(' ')[0]+'!');go('sos');
+}
+
+function demoLogin(){
+  cur={phone:'9876543210',name:'Arjun Kumar',age:'45',gender:'Male',blood:'B+',guardian:{name:'Priya Kumar (Wife)',phone:'9876543211'},ph:btoa('demo'),createdAt:new Date().toISOString(),sessionCount:5};
+  localStorage.setItem(KS,JSON.stringify(cur));
+  // Persistent medical history — includes past heart attack, flagged as HIGH risk
+  pat={conditions:['heart','bp','diabetes'],emergencies:['mi'],medications:['Aspirin 75mg','Atenolol 50mg','Metformin 500mg'],allergies:'Ibuprofen',riskLevel:'HIGH',updatedAt:new Date().toISOString()};
+  localStorage.setItem(KP+'_9876543210',JSON.stringify(pat));
+  selC.clear();selE.clear();['heart','bp','diabetes'].forEach(id=>selC.add(id));['mi'].forEach(id=>selE.add(id));
+  meds=['Aspirin 75mg','Atenolol 50mg','Metformin 500mg'];renderChips();fillMeds();
+  chatH=[];sessL=[];initChat();updSOS();updBanner();
+  toast('🚀 Demo: Arjun Kumar (Heart Attack history, HIGH risk)');go('sos');
+}
+
+function doLogout(){if(!confirm('Log out?'))return;localStorage.removeItem(KS);cur=null;pat=null;chatH=[];sessL=[];selC.clear();selE.clear();meds=[];go('splash');}
+
+// ===== PROFILE =====
+function renderChips(){
+  const g=document.getElementById('condGrid');if(g)g.innerHTML=CONDS.map(c=>'<div class="cc'+(selC.has(c.id)?' sel':'')+'" onclick="tC(\''+c.id+'\')">'+c.l+'</div>').join('');
+  const eg=document.getElementById('emergGrid');if(eg)eg.innerHTML=EMGS.map(e=>'<div class="cc'+(selE.has(e.id)?' sel':'')+'" onclick="tE(\''+e.id+'\')">'+e.l+'</div>').join('');
+}
+function tC(id){selC.has(id)?selC.delete(id):selC.add(id);renderChips();}
+function tE(id){selE.has(id)?selE.delete(id):selE.add(id);renderChips();}
+function addMed(){const i=document.getElementById('medInp');if(!i.value.trim())return;meds.push(i.value.trim());i.value='';fillMeds();}
+function rmMed(i){meds.splice(i,1);fillMeds();}
+function fillMeds(){const r=document.getElementById('medRow');if(r)r.innerHTML=meds.map((m,i)=>'<span class="mt">💊 '+m+'<span class="mtx" onclick="rmMed('+i+')">✕</span></span>').join('');}
+
+function calcRisk(){
+  if(selC.size===0&&selE.size===0)return'LOW';
+  const hC=CONDS.filter(c=>c.r==='HIGH'&&selC.has(c.id));
+  const age=parseInt(cur?.age||0);
+  if(hC.length>0||selE.size>0||age>65)return'HIGH';
+  return CONDS.filter(c=>c.r==='MEDIUM'&&selC.has(c.id)).length>0||age>50?'MEDIUM':'LOW';
+}
+
+function saveProfile(){
+  pat={conditions:[...selC],emergencies:[...selE],medications:meds,
+    allergies:document.getElementById('ob-al').value.trim(),
+    riskLevel:calcRisk(),updatedAt:new Date().toISOString()};
+  localStorage.setItem(KP+'_'+cur.phone,JSON.stringify(pat));
+  updSOS();updBanner();toast('✅ Health profile saved!');initChat();go('sos');
+}
+
+// ===== SOS =====
+function updSOS(){
+  if(!cur)return;
+  const rk=pat?.riskLevel||'LOW';
+  const init=cur.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('upAv').textContent=init;
+  document.getElementById('upNm').textContent=cur.name;
+  document.getElementById('upRk').textContent='Risk: '+rk+' · '+(cur.blood||'—')+' · Age '+cur.age;
+  const ga=document.getElementById('gaPill');
+  if(cur.guardian){ga.style.display='';document.getElementById('gaT').textContent='🛡️ '+cur.guardian.name+' (+91 '+cur.guardian.phone+') — SMS on SOS';}
+  else ga.style.display='none';
+  const rb=document.getElementById('rb');
+  if(rk==='HIGH'&&pat){
+    const cs=CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l).slice(0,3).join(', ');
+    document.getElementById('rbT').textContent='⚠️ HIGH RISK: '+cs;rb.style.display='';}
+  else rb.style.display='none';
+  // Update blood btn subtitle
+  if(cur.blood)document.getElementById('bloodBtnSub').textContent='Broadcast to '+cur.blood+' donors nearby';
+}
+
+let sosPhase='idle';
+function handleSOS(){
+  if(sosPhase!=='idle')return;
+  sosPhase='locating';
+  const btn=document.getElementById('sosBtn'),hint=document.getElementById('sosHint');
+  btn.innerHTML='<div style="font-size:28px">📡</div><div class="sos-lb" style="font-size:14px">Locating…</div>';
+  btn.style.background='linear-gradient(135deg,#B91C1C,#7F1D1D)';
+  hint.textContent='📡 Detecting GPS location…';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=>{ const {latitude:lat,longitude:lng}=pos.coords;hint.textContent='📍 Found! Finding nearest hospital…';setTimeout(()=>proceedSOS(lat,lng),600);},
+      ()=>{hint.textContent='📍 Using Chennai area (GPS unavailable)…';setTimeout(()=>proceedSOS(13.0827,80.2707),1200);},
+      {timeout:5000}
+    );
+  } else setTimeout(()=>proceedSOS(13.0827,80.2707),1800);
+}
+
+function proceedSOS(lat,lng){
+  sosPhase='calling';
+  const btn=document.getElementById('sosBtn'),hint=document.getElementById('sosHint');
+  const h=nearestHosp(lat,lng);
+  btn.innerHTML='<div style="font-size:28px">📞</div><div class="sos-lb" style="font-size:14px">Calling…</div>';
+  hint.textContent='📍 Nearest: '+h.n+' ('+h.dist.toFixed(1)+' km)';
+  setTimeout(()=>showCallOv(h),600);
+}
+
+async function showCallOv(h){
+  document.getElementById('cnm').textContent=h.n||'';
+  document.getElementById('cph').textContent=h.p||'';
+  document.getElementById('chn').textContent=h.n||'';
+  document.getElementById('cha').textContent=(h.a||'')+', Chennai';
+  document.getElementById('chd').textContent='📏 '+(h.dist?h.dist.toFixed(1):'—')+' km away (nearest)';
+  document.getElementById('smsok').style.display='none';
+  const cpa=document.getElementById('cpa');
+  if(cur&&pat){
+    const cs=CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l).join(', ');
+    const es=EMGS.filter(e=>(pat.emergencies||[]).includes(e.id)).map(e=>e.l).join(', ');
+    document.getElementById('cpab').textContent=
+      cur.name+', '+cur.age+'yr, '+(cur.blood||'?')+
+      (cs?'\nConditions: '+cs:'')+
+      (es?'\nPast emergencies: '+es:'')+
+      (pat.medications?.length?'\nMeds: '+pat.medications.join(', '):'')+
+      (pat.allergies?'\n⚠️ Allergies: '+pat.allergies:'')+
+      '\nRisk: '+pat.riskLevel;
+    cpa.style.display='';
+  }else cpa.style.display='none';
+  document.getElementById('cov').classList.add('on');
+  await sendGuardianAlert(h);
+  toast('📞 Demo emergency dispatch active for '+h.n);
+}
+
+function simCall(ph,nm,ar,ds){showCallOv({p:ph,n:nm,a:ar,dist:ds});}
+
+function endCall(){
+  document.getElementById('cov').classList.remove('on');
+  const btn=document.getElementById('sosBtn'),hint=document.getElementById('sosHint');
+  btn.innerHTML='<div class="sos-ic">🚨</div><div class="sos-lb">SOS</div>';
+  btn.style.background='linear-gradient(135deg,#EF4444,#B91C1C)';
+  hint.textContent='Tap to call nearest Chennai hospital';
+  sosPhase='idle';
+}
+
+async function sendGuardianAlert(hosp){
+  if(!cur?.guardian)return;
+  const gp=cur.guardian.phone,gn=cur.guardian.name,un=cur.name;
+  const condSummary=pat?CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l.split(' ').slice(1).join(' ')).join(', '):'';
+  const msg='🚨 EMERGENCY ALERT — Medi-Sense AI\n\n'+un+' is in emergency and is being taken to:\n🏥 '+hosp.n+', '+hosp.a+', Chennai\n📞 '+hosp.p+
+    (condSummary?'\n\n⚠️ Known conditions: '+condSummary:'')+
+    '\n\nPlease go to '+hosp.n+' immediately or call the hospital.\n\n— Medi-Sense AI Auto-Alert';
+  console.log('[GUARDIAN ALERT] To: +91'+gp+'\n'+msg);
+  document.getElementById('smsok').style.display='';
+  document.getElementById('smsbody').textContent='Sent to '+gn+' (+91 '+gp+')\n"'+un+' is in emergency and is being taken to '+hosp.n+'."';
+}
+
+function updBanner(){
+  if(!cur)return;
+  const rk=pat?.riskLevel||'LOW';
+  const cs=pat?CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l.split(' ').slice(1).join(' ')).join(', '):'';
+  const es=pat?EMGS.filter(e=>(pat.emergencies||[]).includes(e.id)).map(e=>e.l.split(' ').slice(1).join(' ')).join(', '):'';
+  const all=[cs,es].filter(Boolean).join(' · ')||'No conditions on file';
+  document.getElementById('ptbAv').textContent=cur.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('ptbNm').textContent=cur.name;
+  document.getElementById('ptbCn').textContent=all;
+  const rb=document.getElementById('ptbRk');rb.textContent=rk;rb.className='ptb-rk r'+rk[0];
+  document.getElementById('ptb').style.display='flex';
+}
+
+// ===== BLOOD DONATION NETWORK =====
+let bloodRequestActive=false;
+let donorStates={};  // phone → 'pending'|'coming'|'stopped'
+
+function renderBloodScreen(){
+  const body=document.getElementById('bloodBody');
+  const bg=cur?.blood||'B+';
+  // Get or init donor states from storage
+  const stored=localStorage.getItem(KB+'_'+cur?.phone);
+  if(stored){const s=JSON.parse(stored);bloodRequestActive=s.active;donorStates=s.donors||{};}
+
+  // Filter donors matching user's blood group
+  const matchDonors=MOCK_DONORS.filter(d=>d.blood===bg);
+
+  let html=`<div class="blood-alert">
+    <div class="ba-ico">🩸</div>
+    <div class="ba-nm">${cur?.name||'Patient'} needs blood</div>
+    <div class="ba-bg">${bg}</div>
+    <div class="ba-msg">When you click "I Need Blood", a notification is broadcast to all registered ${bg} donors within 10km. They can confirm "I'll help" to come to the hospital.</div>
+  </div>`;
+
+  if(bloodRequestActive){
+    html+=`<div class="blood-sent" id="bloodSentBanner" style="display:block">
+      <div class="bs-t">✅ Blood Request Active</div>
+      <div class="bs-s">Notified ${matchDonors.length} matching donors. Waiting for responses.</div>
+    </div>`;
+  }
+
+  const comingCount=Object.values(donorStates).filter(s=>s==='coming').length;
+
+  html+=`<div class="blood-donors">
+    <div class="bd-t">🧑‍🤝‍🧑 ${bg} Donors Nearby (${matchDonors.length} found)</div>`;
+
+  if(matchDonors.length===0){
+    html+='<div style="font-size:12px;color:var(--t3);padding:12px 0;text-align:center">No '+bg+' donors registered nearby.<br>Expanding search to compatible blood types.</div>';
+  }else{
+    matchDonors.forEach((d,i)=>{
+      const st=donorStates[d.phone]||'pending';
+      const statusLabel=st==='coming'?'Coming 🏃':'stopping'===st?'Stopped':'Waiting';
+      const statusClass=st==='coming'?'ds-coming':st==='stopped'?'ds-stopped':'ds-pending';
+      const btnLabel=st==='coming'?'Coming ✓':'I\'ll Help 🩸';
+      const btnClass='help-btn'+(st==='coming'?' done':'');
+      const initials=d.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      html+=`<div class="donor-card">
+        <div class="dc-av">${initials}</div>
+        <div class="dc-info">
+          <div class="dc-nm">${d.name}</div>
+          <div class="dc-bg">Blood: ${d.blood}</div>
+          <div class="dc-dist">📍 ${d.dist} km away</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="dc-status ${statusClass}">${statusLabel}</span>
+          ${bloodRequestActive?`<button class="${btnClass}" onclick="donorRespond('${d.phone}',${i})">${btnLabel}</button>`:''}
+        </div>
+      </div>`;
+    });
+  }
+
+  html+=`</div>`;
+
+  if(bloodRequestActive){
+    html+=`<button class="btn-red" style="margin-bottom:10px" onclick="activateBloodRequest()">📢 Re-broadcast Request</button>
+    <button class="bnc-cancel" onclick="cancelBloodRequest()">Cancel Blood Request</button>`;
+  }else{
+    html+=`<button class="btn-red" onclick="activateBloodRequest()">🩸 I Need Blood — Notify Donors Now</button>
+    <div style="font-size:10.5px;color:var(--t3);text-align:center;margin-top:10px;line-height:1.6">This will send a notification to all ${bg} blood donors in your area. Only use in genuine emergencies.</div>`;
+  }
+
+  // Also show "I'll help" prompt for the current user if someone else needs blood
+  if(cur?.blood){
+    html+=`<div class="donor-cta" style="margin:14px 0 0">
+      <div class="donor-cta-t">💬 Someone nearby needs ${cur.blood} blood!</div>
+      <div class="donor-cta-s">A patient at Apollo Hospital needs ${cur.blood} urgently. Can you help?</div>
+      <div class="donor-cta-btns">
+        <button class="dct-yes" onclick="iWillHelp()">I'll Help 🩸</button>
+        <button class="dct-no" onclick="iCantHelp()">Can't Help</button>
+      </div>
+    </div>`;
+  }
+
+  body.innerHTML=html;
+}
+
+function activateBloodRequest(){
+  bloodRequestActive=true;
+  // Reset all donor states to pending
+  const bg=cur?.blood||'B+';
+  MOCK_DONORS.filter(d=>d.blood===bg).forEach(d=>{donorStates[d.phone]='pending';});
+  saveBloodState();
+  renderBloodScreen();
+  toast('📢 Blood request broadcast to '+bg+' donors nearby!');
+  // Simulate one donor responding after 3s
+  setTimeout(()=>{
+    const bg=cur?.blood||'B+';
+    const first=MOCK_DONORS.find(d=>d.blood===bg);
+    if(first){donorStates[first.phone]='coming';saveBloodState();renderBloodScreen();
+      toast('🙌 '+first.name+' is coming to donate blood!');}
+  },3000);
+}
+
+function cancelBloodRequest(){
+  bloodRequestActive=false;donorStates={};saveBloodState();renderBloodScreen();
+  toast('Blood request cancelled.');
+}
+
+function donorRespond(phone,idx){
+  const cur_state=donorStates[phone];
+  if(cur_state==='coming'){donorStates[phone]='stopped';}else{donorStates[phone]='coming';}
+  saveBloodState();
+  // If someone confirmed, stop other pending donors
+  const comingCount=Object.values(donorStates).filter(s=>s==='coming').length;
+  if(comingCount>=1){
+    Object.keys(donorStates).forEach(ph=>{if(donorStates[ph]==='pending')donorStates[ph]='stopped';});
+  }
+  saveBloodState();renderBloodScreen();
+  const st=donorStates[phone];
+  toast(st==='coming'?'✅ Thank you! Please head to the hospital now.':'You\'ve been removed from the list.');
+}
+
+function iWillHelp(){toast('🙌 Thank you! Please head to Apollo Hospital, Greams Road. The patient has been notified.');}
+function iCantHelp(){toast('Understood. Thank you for considering.');}
+
+function saveBloodState(){
+  if(!cur)return;
+  localStorage.setItem(KB+'_'+cur.phone,JSON.stringify({active:bloodRequestActive,donors:donorStates,ts:new Date().toISOString()}));
+}
+
+// ===== IMAGE INPUT =====
+function triggerImageUpload(){document.getElementById('imgInput').click();}
+
+function handleImageSelect(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const dataUrl=ev.target.result;
+    const base64=dataUrl.split(',')[1];
+    const mimeType=file.type||'image/jpeg';
+    pendingImage={base64,dataUrl,mimeType};
+    document.getElementById('imgPreview').src=dataUrl;
+    document.getElementById('imgPreviewLabel').textContent=file.name+' ('+Math.round(file.size/1024)+'KB)';
+    document.getElementById('imgPreviewRow').style.display='';
+    toast('📸 Image attached — describe it or just send!');
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+
+function clearImage(){pendingImage=null;document.getElementById('imgPreviewRow').style.display='none';document.getElementById('imgPreview').src='';}
+
+// ===== VOICE INPUT =====
+function initVoice(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    document.getElementById('voiceBtn').style.opacity='.4';
+    document.getElementById('voiceBtn').title='Voice not supported in this browser';
+    return;
+  }
+  recognition=new SpeechRecognition();
+  recognition.lang='en-IN';
+  recognition.continuous=false;
+  recognition.interimResults=true;
+  recognition.onresult=e=>{
+    let interim='',final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)final+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    document.getElementById('ci').value=final||interim;
+    ar(document.getElementById('ci'));
+    if(final){stopRecording();setTimeout(()=>sendMsg(),300);}
+  };
+  recognition.onerror=e=>{stopRecording();if(e.error!=='aborted')toast('Voice error: '+e.error+'. Try typing instead.');};
+  recognition.onend=()=>stopRecording();
+}
+
+function toggleVoice(){
+  if(!recognition){toast('Voice input not supported in this browser. Please type instead.');return;}
+  if(isRecording)stopRecording();
+  else startRecording();
+}
+
+function startRecording(){
+  isRecording=true;
+  document.getElementById('voiceBtn').classList.add('recording');
+  document.getElementById('voiceBtnTxt').textContent='Stop';
+  document.getElementById('ci').placeholder='Listening… speak your symptoms in English';
+  try{recognition.start();}catch(e){stopRecording();}
+}
+
+function stopRecording(){
+  isRecording=false;
+  document.getElementById('voiceBtn').classList.remove('recording');
+  document.getElementById('voiceBtnTxt').textContent='Voice';
+  document.getElementById('ci').placeholder='Describe your symptoms…';
+  try{recognition.stop();}catch(e){}
+}
+
+// ===== CLAUDE AI =====
+const CAPI='https://api.anthropic.com/v1/messages';
+
+function buildSys(){
+  let s=`You are Medi-Sense AI — a compassionate, expert medical triage assistant for Chennai, India.
+
+ALWAYS start your very first response with: "What symptoms are you experiencing?"
+
+CONVERSATION APPROACH:
+1. First ask about the main symptom
+2. Follow up: pain level (1-10), duration, associated symptoms
+3. After gathering info (2-3 exchanges), give the FINAL TRIAD ASSESSMENT
+
+FINAL TRIAD FORMAT:
+---TRIAD START---
+🔴 RISK LEVEL: [HIGH / MEDIUM / LOW]
+[1-2 sentences — risk + most likely condition]
+
+💡 HEALTH TIPS:
+• [Tip 1 — specific, actionable]
+• [Tip 2]
+• [Tip 3]
+
+⚡ URGENCY: [CRITICAL / HIGH / MEDIUM / LOW]
+[Specific next step — hospital name if urgent]
+---TRIAD END---
+
+Always end with: ⚠️ AI triage only — always consult a qualified doctor.
+
+If the user uploads an IMAGE:
+- Describe what you see clinically (wound, rash, swelling, etc.)
+- Give likely condition based on appearance
+- Provide first-aid steps immediately
+- Assess urgency`;
+
+  if(cur&&pat){
+    const rk=pat.riskLevel||'LOW';
+    const cs=CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l).join(', ');
+    const es=EMGS.filter(e=>(pat.emergencies||[]).includes(e.id)).map(e=>e.l).join(', ');
+    const ms=(pat.medications||[]).join(', ');
+    const lastUpdated=pat.updatedAt?new Date(pat.updatedAt).toLocaleDateString('en-IN'):'Unknown';
+    s+=`\n\n═══ PERSISTENT PATIENT RECORD (saved ${lastUpdated}) ═══
+Name: ${cur.name} | Age: ${cur.age} | Gender: ${cur.gender||'—'} | Blood: ${cur.blood||'—'}
+Chronic Conditions: ${cs||'None'}
+Past Emergencies/Surgeries: ${es||'None'}
+Current Medications: ${ms||'None'}
+Known Allergies: ${pat.allergies||'None'}
+Computed Risk Level: ${rk}
+Guardian: ${cur.guardian?.name} (+91 ${cur.guardian?.phone})
+═══════════════════════════════════════`;
+    if((pat.emergencies||[]).includes('mi'))
+      s+='\n🚨 CRITICAL FLAG: PREVIOUS HEART ATTACK. Any chest pain, breathlessness, jaw pain, left arm pain or sweating = CRITICAL urgency immediately. Do NOT wait.';
+    if((pat.emergencies||[]).includes('stroke_e'))
+      s+='\n🚨 CRITICAL FLAG: PREVIOUS STROKE. Sudden headache, numbness, confusion, vision change, slurred speech = CRITICAL urgency immediately.';
+    if((pat.conditions||[]).includes('diabetes'))
+      s+='\n⚠️ DIABETIC PATIENT: dizziness/trembling/sweating/confusion → suspect hypoglycemia, check blood sugar NOW.';
+    if((pat.conditions||[]).includes('heart'))
+      s+='\n⚠️ CARDIAC HISTORY: elevate ALL cardiovascular symptoms to MEDIUM at minimum.';
+    if((pat.conditions||[]).includes('bp'))
+      s+='\n⚠️ HYPERTENSIVE: severe headache or visual disturbance may indicate hypertensive crisis.';
+    if(rk==='HIGH')
+      s+='\n⚠️ HIGH-RISK PATIENT: default responses to MEDIUM-HIGH urgency. Escalate faster than normal.';
+    if(pat.allergies)
+      s+='\n🚫 ALLERGY ALERT: NEVER suggest '+pat.allergies+' or chemically similar drugs.';
+  }
+  return s;
+}
+
+async function callClaude(txt,imgData){
+  await new Promise(res=>setTimeout(res,450));
+  return buildDemoReply(txt,imgData);
+}
+
+function buildDemoReply(txt,imgData){
+  const lower=(txt||'').toLowerCase();
+  const nm=cur?cur.name.split(' ')[0]:'there';
+  const hasMI=pat&&(pat.emergencies||[]).includes('mi');
+  const hasDM=pat&&(pat.conditions||[]).includes('diabetes');
+  const hasBP=pat&&(pat.conditions||[]).includes('bp');
+  let turns=0,priorTriad=false;
+  for(let i=chatH.length-1;i>=0;i--){
+    if(chatH[i].role==='assistant'&&chatH[i].content.includes('---TRIAD START---')){priorTriad=true;break;}
+    if(chatH[i].role==='user')turns++;
+  }
+  if(priorTriad&&/tell me more/i.test(lower)){
+    return 'Here are key red flags & safety notes:\n\n🚨 Watch for worsening chest pain, difficulty breathing, confusion, fainting, or fever >103°F.\n💊 Allergies avoided: '+(pat?.allergies||'None recorded')+'.\n\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  if(imgData){
+    return '---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nSymptom photo analysed. Monitor carefully for spreading redness, warmth, swelling, or persistent bleeding.\n\n💡 HEALTH TIPS:\n• Gently clean the area with mild soap and clean water\n• Cover with a sterile dressing and avoid scratching\n• Seek urgent clinic care if pus, fever, or spreading redness develops\n\n⚡ URGENCY: MEDIUM — consult a physician today\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  if(hasMI&&/chest|breath|arm|jaw|tight|squeeze/.test(lower)){
+    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\n'+nm+' has Heart Attack history — chest symptoms are CRITICAL.\n\n💡 HEALTH TIPS:\n• STOP all activity immediately\n• Loosen tight clothing\n• Chew Aspirin 325mg if not allergic to it\n\n⚡ URGENCY: CRITICAL — call 108 or use SOS NOW\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  if(/chest|breath|heart|tight/.test(lower)){
+    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\nChest/breathing symptoms need immediate evaluation.\n\n💡 HEALTH TIPS:\n• Stop all activity\n• Loosen clothing\n• Do not drive yourself\n\n⚡ URGENCY: CRITICAL — go to ER immediately\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  if(hasDM&&/dizzy|shak|sweat|confus|sugar/.test(lower)){
+    return '---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nDiabetic patient — possible hypoglycemia.\n\n💡 HEALTH TIPS:\n• Check blood glucose NOW\n• Take 15g fast carbs if <70mg/dL\n• Rest and recheck in 15 minutes\n\n⚡ URGENCY: HIGH — see doctor today if not improving\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  const severe=/7-10|7–10|severe|3\+ days|vomiting/.test(lower);
+  if(turns<=1&&!severe){
+    if(/fever|temp/.test(lower))return 'What symptoms are you experiencing in detail?\n\n• How high is your temperature and how long has it lasted?\n• What is your discomfort/pain level (1-10)?';
+    if(/stomach|nausea|vomit/.test(lower))return 'To evaluate your stomach symptoms:\n\n• How severe is the pain (1-10)?\n• How long has it lasted?\n• Are you experiencing vomiting or fever?';
+    if(/head|migraine/.test(lower))return (hasBP?'With Hypertension in your profile, let us check carefully:\n\n':'')+'• What is your pain level (1-10)?\n• How long has the headache lasted?';
+    return 'To give you accurate triage:\n\n• What is your pain level (1-10)?\n• How long has this lasted?\n• Any fever, nausea, or breathing trouble?';
+  }
+  const rk=(severe||pat?.riskLevel==='HIGH')?'MEDIUM':'LOW';
+  return '---TRIAD START---\n'+(rk==='MEDIUM'?'🟠':'🟢')+' RISK LEVEL: '+rk+'\nBased on your reported symptoms and medical history, '+(rk==='MEDIUM'?'a same-day clinic evaluation is recommended.':'monitor closely and rest at home.')+'\n\n💡 HEALTH TIPS:\n• Rest and stay well-hydrated\n• Monitor symptoms for any worsening\n• Avoid '+(pat?.allergies||'unprescribed medication')+' and consult a doctor\n\n⚡ URGENCY: '+rk+' — '+(rk==='MEDIUM'?'see a doctor within 24 hours':'home care and monitor')+'\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+}
+
+// ===== TRIAD PARSER =====
+function parseTriad(text){
+  const triStart=text.indexOf('---TRIAD START---'),triEnd=text.indexOf('---TRIAD END---');
+  if(triStart===-1)return null;
+  const block=triEnd>-1?text.slice(triStart+17,triEnd):text.slice(triStart+17);
+  const lines=block.trim().split('\n').map(l=>l.trim()).filter(Boolean);
+  let riskLine='',riskDetail='',tips=[],urgencyLine='',urgencyDetail='';
+  let sec='';
+  for(const l of lines){
+    if(l.includes('RISK LEVEL:')){riskLine=l.replace(/.*RISK LEVEL:/,'').trim();sec='risk';continue;}
+    if(l.includes('HEALTH TIPS:')){sec='tips';continue;}
+    if(l.includes('URGENCY:')){urgencyLine=l.replace(/.*URGENCY:/,'').trim();sec='urgency';continue;}
+    if(sec==='risk'&&!l.startsWith('•'))riskDetail+=l+' ';
+    if(sec==='tips'&&l.startsWith('•'))tips.push(l.slice(1).trim());
+    if(sec==='urgency'&&!l.startsWith('⚡'))urgencyDetail+=l+' ';
+  }
+  return{preTxt:text.slice(0,triStart).trim(),postTxt:triEnd>-1?text.slice(triEnd+15).trim():'',riskLine,riskDetail:riskDetail.trim(),tips,urgencyLine,urgencyDetail:urgencyDetail.trim()};
+}
+
+function buildTriadHTML(p){
+  const rl=p.riskLine.toUpperCase();
+  let rc='tInfo',ri='🟡';
+  if(rl.includes('HIGH')||rl.includes('CRITICAL')){rc='tH';ri='🔴';}
+  else if(rl.includes('MEDIUM')){rc='tM';ri='🟠';}
+  else if(rl.includes('LOW')){rc='tL';ri='🟢';}
+  let uc='tInfo',ui='ℹ️';
+  const ul=p.urgencyLine.toUpperCase();
+  if(ul.includes('CRITICAL')){uc='tH';ui='🚨';}
+  else if(ul.includes('HIGH')){uc='tM';ui='⚠️';}
+  else if(ul.includes('LOW')){uc='tL';ui='✅';}
+  const tipsHTML=p.tips.length?'<ul>'+p.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<span style="font-size:11.5px;color:var(--t2)">Monitor and rest.</span>';
+  return`<div class="triad-wrap">
+    <div class="triad ${rc}"><div class="triad-t">${ri} Risk Level: ${p.riskLine}</div><div class="triad-b">${p.riskDetail||'Based on symptoms.'}</div></div>
+    <div class="triad tTips"><div class="triad-t">💡 Health Tips</div><div class="triad-b">${tipsHTML}</div></div>
+    <div class="triad ${uc}"><div class="triad-t">${ui} Urgency: ${p.urgencyLine}</div><div class="triad-b">${p.urgencyDetail||''}</div></div>
+  </div>`;
+}
+
+// ===== CHAT UI =====
+function ts(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});}
+function dU(t){
+  const u=t.toUpperCase();
+  if(u.includes('RISK LEVEL: HIGH')||u.includes('RISK LEVEL: CRITICAL')||u.includes('URGENCY: CRITICAL')||u.includes('URGENCY: HIGH'))return'H';
+  if(u.includes('RISK LEVEL: MEDIUM')||u.includes('URGENCY: MEDIUM'))return'M';
+  if(u.includes('RISK LEVEL: LOW')||u.includes('URGENCY: LOW'))return'L';
+  return null;
+}
+
+function addBub(role,content,anim=true,imgDataUrl=null){
+  const area=document.getElementById('msgs'),row=document.createElement('div');
+  const isU=role==='user';
+  row.className='mr'+(isU?' ur':'');
+  if(!anim)row.style.animation='none';
+  if(isU){
+    const imgHtml=imgDataUrl?'<img class="img-prev" src="'+imgDataUrl+'" alt="symptom photo"><br>':'';
+    row.innerHTML='<div class="bub bu">'+imgHtml+content.replace(/\n/g,'<br>')+'<div class="bts">'+ts()+'</div></div><div class="av av-u">🙂</div>';
+  }else{
+    const parsed=parseTriad(content);
+    let inner='';
+    const ug=dU(content);
+    const badge=ug==='H'?'<div class="ub uH"><span>🔴 HIGH URGENCY</span></div>':ug==='M'?'<div class="ub uM"><span>🟠 MEDIUM URGENCY</span></div>':ug==='L'?'<div class="ub uL"><span>🟢 LOW URGENCY</span></div>':'';
+    const bd=ug==='H'?'border-left:3px solid var(--d);':ug==='M'?'border-left:3px solid var(--w);':ug==='L'?'border-left:3px solid var(--g);':'';
+    if(parsed){
+      const preFm=parsed.preTxt?parsed.preTxt.replace(/\n/g,'<br>')+'<br><br>':'';
+      const postFm=parsed.postTxt?'<br><span style="font-size:10.5px;color:var(--t3)">'+parsed.postTxt.replace(/\n/g,'<br>')+'</span>':'';
+      inner='<div class="av av-ai">✚</div><div class="bub bai" style="'+bd+'">'+badge+preFm+buildTriadHTML(parsed)+postFm+'<div class="bts">'+ts()+'</div></div>';
+    }else{
+      inner='<div class="av av-ai">✚</div><div class="bub bai" style="'+bd+'">'+badge+content.replace(/\n/g,'<br>').replace(/  •/g,'&nbsp;&nbsp;•')+'<div class="bts">'+ts()+'</div></div>';
+    }
+    row.innerHTML=inner;
+  }
+  area.appendChild(row);scrollM();
+}
+
+function scrollM(){const a=document.getElementById('msgs');if(a)setTimeout(()=>{a.scrollTop=a.scrollHeight;},60);}
+function addHA(msg){const area=document.getElementById('msgs'),d=document.createElement('div');d.className='ha';d.innerHTML='<div class="ha-t">⚠️ Medical History Alert</div><div class="ha-b">'+msg+'</div>';area.appendChild(d);scrollM();}
+function addSN(){const area=document.getElementById('msgs'),d=document.createElement('div');d.className='sn';d.innerHTML='<div class="sn-i" onclick="go(\'sos\')"><div class="sn-t">🚨 High Risk Detected</div><div class="sn-s">Tap to call hospital + alert guardian</div></div>';area.appendChild(d);scrollM();}
+
+function showFollowUps(fups){
+  const row=document.getElementById('fupRow');
+  if(!row||!fups||!fups.length){if(row)row.style.display='none';return;}
+  row.style.display='flex';
+  row.innerHTML=fups.map(f=>'<button class="fup-btn" onclick="sendQ(this.textContent)">'+f+'</button>').join('');
+}
+
+function logSess(sum,rk){
+  sessL.push({ts:new Date().toISOString(),summary:sum,risk:rk});
+  sessL=sessL.slice(-20);
+  if(cur){localStorage.setItem(KL+'_'+cur.phone,JSON.stringify(sessL));localStorage.setItem(KC+'_'+cur.phone,JSON.stringify(chatH.slice(-30)));}
+}
+
+function initChat(){
+  const area=document.getElementById('msgs');if(!area)return;area.innerHTML='';
+  const nm=cur?cur.name.split(' ')[0]:'';
+  const rk=pat?.riskLevel;
+  const cs=pat?CONDS.filter(c=>(pat.conditions||[]).includes(c.id)).map(c=>c.l).slice(0,3).join(', '):'';
+  let g='👋 Hello'+(nm?' '+nm:'')+'! I\'m Medi-Sense AI, your health assistant.';
+  if(pat&&rk==='HIGH')g+='\n\n⚠️ You\'re a HIGH-RISK patient'+(cs?' with '+cs:'')+'. I have your full medical history and will respond accordingly — I\'ll escalate faster.';
+  else if(pat&&cs)g+='\n\nYour profile: '+cs+'. I\'ll personalise responses to your history.';
+  else g+='\n\nTip: Set up your health profile for smarter AI triage.';
+  g+='\n\nWhat symptoms are you experiencing today?\n\n💡 You can also 📸 upload a symptom photo or 🎙️ speak your symptoms using the buttons below.';
+  addBub('assistant',g,false);
+  if(!chatH.length)chatH=[{role:'assistant',content:g}];
+  document.getElementById('qpw').style.display='';
+  document.getElementById('fupRow').style.display='none';
+}
+
+async function sendMsg(ov){
+  const inp=document.getElementById('ci');
+  const txt=ov||inp.value.trim();
+  const imgSnap=pendingImage;
+  if(!txt&&!imgSnap||busy)return;
+  inp.value='';inp.style.height='auto';
+  document.getElementById('qpw').style.display='none';
+  document.getElementById('fupRow').style.display='none';
+  clearImage();
+
+  const displayTxt=txt||(imgSnap?'[Symptom image attached]':'');
+  addBub('user',displayTxt,true,imgSnap?.dataUrl);
+  chatH.push({role:'user',content:displayTxt});
+
+  // Medical history alerts
+  if(cur&&pat&&txt){
+    const t=txt.toLowerCase();
+    if((pat.emergencies||[]).includes('mi')&&/chest|breath|arm|jaw|pressure|tight|squeeze/.test(t))
+      setTimeout(()=>addHA(cur.name.split(' ')[0]+' has Heart Attack history — chest/breathing symptoms are CRITICAL. Consider SOS now.'),200);
+    else if((pat.emergencies||[]).includes('stroke_e')&&/head|numb|confus|vision|dizzy|speak/.test(t))
+      setTimeout(()=>addHA('Stroke history detected — these symptoms may indicate TIA/recurrence. Emergency care now.'),200);
+    else if((pat.conditions||[]).includes('diabetes')&&/dizzy|shak|sweat|confus|thirst/.test(t))
+      setTimeout(()=>addHA('Diabetic patient. Check blood sugar immediately — may be hypoglycemia.'),200);
+  }
+
+  busy=true;
+  document.getElementById('tr').classList.add('on');
+  document.getElementById('sb').disabled=true;
+  scrollM();
+
+  try{
+    const rep=await callClaude(txt||(imgSnap?'Analyse this medical image and identify condition, first aid steps, and urgency':''),imgSnap);
+    chatH.push({role:'assistant',content:rep});
+    document.getElementById('tr').classList.remove('on');
+    addBub('assistant',rep);
+    const ug=dU(rep);
+    logSess((txt||'Image analysis').slice(0,60),ug==='H'?'HIGH':ug==='M'?'MEDIUM':'LOW');
+    if(pat)rendProf();
+    if(ug==='H')setTimeout(addSN,500);
+    showFollowUps(getFollowUps(rep,txt||''));
+  }catch(e){
+    document.getElementById('tr').classList.remove('on');
+    addBub('assistant',imgSnap?'I couldn\'t analyse the image. Please describe the wound or symptom in text.':fallback(txt));
+  }
+  busy=false;document.getElementById('sb').disabled=false;
+}
+
+function getFollowUps(rep,input){
+  if(rep.includes('---TRIAD START---'))return['Tell me more','Different symptom','Go to SOS 🚨'];
+  const r=rep.toLowerCase();
+  if(r.includes('pain')&&!r.includes('1-10'))return['Pain 1-3 (mild)','Pain 4-6 (moderate)','Pain 7-10 (severe)'];
+  if(r.includes('how long'))return['Just started','Few hours','1-2 days','3+ days'];
+  if(r.includes('fever'))return['Yes, have fever','No fever','Low-grade fever'];
+  if(r.includes('nausea')||r.includes('vomit'))return['Yes, vomiting','Nausea only','Neither'];
+  return[];
+}
+
+function fallback(txt){
+  const t=txt.toLowerCase();
+  const hasMI=pat&&(pat.emergencies||[]).includes('mi');
+  const hasDM=pat&&(pat.conditions||[]).includes('diabetes');
+  const nm=cur?cur.name.split(' ')[0]:'there';
+  if(hasMI&&/chest|breath|arm|jaw/.test(t))
+    return'---TRIAD START---\n🔴 RISK LEVEL: HIGH\n'+nm+' has Heart Attack history — chest symptoms are CRITICAL.\n\n💡 HEALTH TIPS:\n• STOP all activity immediately\n• Loosen tight clothing\n• Chew Aspirin 325mg if not allergic to it\n\n⚡ URGENCY: CRITICAL — call 108 or use SOS NOW\n---TRIAD END---\n⚠️ Not medical advice.';
+  if(/chest|breath|heart/.test(t))
+    return'---TRIAD START---\n🔴 RISK LEVEL: HIGH\nChest/breathing symptoms need immediate evaluation.\n\n💡 HEALTH TIPS:\n• Stop all activity\n• Loosen clothing\n• Do not drive yourself\n\n⚡ URGENCY: CRITICAL — go to ER immediately\n---TRIAD END---\n⚠️ Not medical advice.';
+  if(hasDM&&/dizzy|shak|sweat|confus/.test(t))
+    return'---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nDiabetic patient — possible hypoglycemia.\n\n💡 HEALTH TIPS:\n• Check blood glucose NOW\n• Take 15g fast carbs if <70mg/dL\n• Rest and recheck in 15 minutes\n\n⚡ URGENCY: HIGH — see doctor today if not improving\n---TRIAD END---\n⚠️ Not medical advice.';
+  return'Connection issue. Please describe symptoms again or use SOS for emergencies.';
+}
+
+function sendQ(t){document.getElementById('ci').value=t;sendMsg();}
+function ck(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,68)+'px';}
+
+// ===== PROFILE RENDER =====
+function rendProf(){
+  if(!cur)return;
+  const rk=pat?.riskLevel||'LOW';
+  const cds=pat?CONDS.filter(c=>(pat.conditions||[]).includes(c.id)):[];
+  const egs=pat?EMGS.filter(e=>(pat.emergencies||[]).includes(e.id)):[];
+  const rC=rk==='HIGH'?'var(--d)':rk==='MEDIUM'?'var(--w)':'var(--g)';
+  const rB=rk==='HIGH'?'var(--dp)':rk==='MEDIUM'?'var(--wp)':'var(--gp)';
+  const cTgs=cds.map(c=>'<span class="ct ctd">'+c.l+'</span>').join('')||'<span style="font-size:11px;color:var(--t3)">None</span>';
+  const mPs=(pat?.medications||[]).map(m=>'<span class="mt">💊 '+m+'</span>').join('')||'<span style="font-size:11px;color:var(--t3)">None</span>';
+  const eIs=egs.map(e=>'<div class="hi"><div class="hid hidH"></div><div><div class="hi-t">'+e.l+'</div><div class="hi-d">On record</div><div class="hi-n">AI auto-escalates — flags CRITICAL for related symptoms</div></div></div>').join('')||'<div style="font-size:11px;color:var(--t3);padding:4px 0">None recorded</div>';
+  const sIs=sessL.slice(-5).reverse().map(s=>'<div class="hi"><div class="hid hid'+s.risk[0]+'"></div><div><div class="hi-t">'+s.summary+'</div><div class="hi-d">'+new Date(s.ts).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</div><div class="hi-n">Urgency: '+s.risk+'</div></div></div>').join('')||'<div style="font-size:11px;color:var(--t3);padding:4px 0">No sessions yet</div>';
+  const bloodStored=localStorage.getItem(KB+'_'+cur.phone);
+  const bState=bloodStored?JSON.parse(bloodStored):{active:false};
+  const bloodCard=`<div class="blood-need-card">
+    <div class="bnc-t">🩸 Blood Donation</div>
+    <div class="bnc-info">Blood group: <strong>${cur.blood||'Not set'}</strong>${bState.active?'<br>🔴 Active blood request broadcast to nearby donors.':'<br>Tap to broadcast an urgent blood request to nearby matching donors.'}</div>
+    <button class="bnc-btn${bState.active?' active':''}" onclick="go('blood')">${bState.active?'✅ Request Active — View Donors →':'🩸 I Need Blood →'}</button>
+    ${bState.active?'<button class="bnc-cancel" onclick="cancelBloodRequestFromProfile()">Cancel Request</button>':''}
+  </div>`;
+
+  document.getElementById('pb').innerHTML=
+    '<div class="pavc"><div class="pavc-c">'+cur.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)+'</div><div><div class="pac-nm">'+cur.name+'</div><div class="pac-sb">'+cur.age+' yrs · '+(cur.gender||'—')+' · '+(cur.blood||'—')+'</div><div class="pac-rk" style="background:'+rB+';color:'+rC+'"><span style="width:6px;height:6px;border-radius:50%;background:'+rC+';display:inline-block"></span>&nbsp;'+rk+' RISK</div></div></div>'
+    +(cur.guardian?'<div class="gsec"><div class="gs-t">🛡️ Guardian Contact</div><div class="gs-card"><div class="gs-ico">👨‍👩‍👧</div><div><div class="gs-nm">'+cur.guardian.name+'</div><div class="gs-ph">+91 '+cur.guardian.phone+'</div><div class="gs-sms">📱 Alerted on every SOS</div></div></div></div>':'')
+    +bloodCard
+    +'<div class="pcard"><div class="pc-t">📊 Overview</div><div class="pc-sr"><div class="pc-s"><div class="pc-sv">'+cds.length+'</div><div class="pc-sl">Conditions</div></div><div class="pc-s"><div class="pc-sv">'+egs.length+'</div><div class="pc-sl">Emergencies</div></div><div class="pc-s"><div class="pc-sv">'+(pat?.medications||[]).length+'</div><div class="pc-sl">Medications</div></div><div class="pc-s"><div class="pc-sv">'+sessL.length+'</div><div class="pc-sl">Sessions</div></div></div>'+(cur.phone?'<div style="font-size:11.5px;color:var(--t2);margin-bottom:4px">📱 +91 '+cur.phone+'</div>':'')+(pat?.allergies?'<div style="font-size:11.5px;color:var(--dd)">⚠️ Allergies: <strong>'+pat.allergies+'</strong></div>':'')+'</div>'
+    +'<div class="pcard"><div class="pc-t">🏥 Chronic Conditions</div>'+cTgs+'</div>'
+    +'<div class="pcard"><div class="pc-t">🚨 Past Emergencies</div>'+eIs+'</div>'
+    +'<div class="pcard"><div class="pc-t">💊 Medications</div>'+mPs+'</div>'
+    +'<div class="pcard"><div class="pc-t">📋 Recent Sessions</div>'+sIs+'</div>'
+    +'<button class="lob" onclick="doLogout()">🚪 Log Out</button>';
+}
+
+function cancelBloodRequestFromProfile(){bloodRequestActive=false;donorStates={};saveBloodState();rendProf();toast('Blood request cancelled.');}
+
+// ===== TOAST =====
+let toastT;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hide'),3800);}
+</script>
+</body>
+</html>

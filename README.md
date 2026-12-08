@@ -1,4 +1,4 @@
-# Medi-Sense AI — SDG 3 Emergency Health Platform (Chennai)
+# Medi-Sense AI - Emergency Health Platform 
 
 Full-stack responsive emergency health web application built for **SDG Goal 3 (Good Health & Well-Being)** using **React + Vite**, **Node.js + Express + MongoDB (Mongoose)**, **Socket.io**, **Anthropic Claude AI**, **Twilio WhatsApp/SMS**, **Multi-Language Web Speech Recognition**, and a trained **ML Clinical Triage Model**.
 

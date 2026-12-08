@@ -6,3 +6,4 @@ client/dist/
 server/data/local-db.json
 *.log
 .DS_Store
+.netlify/

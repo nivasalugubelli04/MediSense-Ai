@@ -1,6 +1,9 @@
 [build]
-  command = "npm --prefix client install --include=dev && npm --prefix client run build"
+  command = "rm -rf client/node_modules && npm --prefix client install --include=dev && npm --prefix client run build"
   publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
 
 [[redirects]]
   from = "/*"

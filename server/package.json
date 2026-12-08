@@ -1,0 +1,23 @@
+{
+  "name": "medi-sense-ai-server",
+  "version": "3.0.0",
+  "description": "Medi-Sense AI Backend — Express, Mongoose, Socket.io, Claude AI, Twilio, ML Triage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "medi-sense-ai": "file:..",
+    "mongoose": "^8.9.5",
+    "socket.io": "^4.8.1"
+  }
+}

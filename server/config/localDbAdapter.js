@@ -1,15 +1,21 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
-const DB_FILE = path.join(__dirname, '..', 'data', 'local-db.json');
+const PRIMARY_DB_FILE = path.join(__dirname, '..', 'data', 'local-db.json');
+const TMP_DB_FILE = path.join(os.tmpdir(), 'medisense-local-db.json');
+let activeDbFile = PRIMARY_DB_FILE;
 
 function loadStore() {
-  try {
-    if (fs.existsSync(DB_FILE)) {
-      return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-    }
-  } catch {}
+  for (const candidate of [PRIMARY_DB_FILE, TMP_DB_FILE]) {
+    try {
+      if (fs.existsSync(candidate)) {
+        activeDbFile = candidate;
+        return JSON.parse(fs.readFileSync(candidate, 'utf8'));
+      }
+    } catch {}
+  }
   return {
     users: [],
     healthprofiles: [],
@@ -23,9 +29,19 @@ function loadStore() {
 let store = loadStore();
 
 function saveStore() {
-  const dir = path.dirname(DB_FILE);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(DB_FILE, JSON.stringify(store, null, 2), 'utf8');
+  const payload = JSON.stringify(store, null, 2);
+  try {
+    const dir = path.dirname(activeDbFile);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(activeDbFile, payload, 'utf8');
+  } catch {
+    try {
+      activeDbFile = TMP_DB_FILE;
+      fs.writeFileSync(TMP_DB_FILE, payload, 'utf8');
+    } catch {
+      // Keep in-memory if filesystem is strictly read-only
+    }
+  }
 }
 
 function genId() {

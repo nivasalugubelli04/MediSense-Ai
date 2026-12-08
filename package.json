@@ -3,8 +3,12 @@
   "version": "3.0.0",
   "description": "Medi-Sense AI — SDG 3 Emergency Health Platform (React + Vite + Express + MongoDB + Socket.io + Claude AI + ML Triage)",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm --prefix server install && npm --prefix client install --include=dev",
+    "postinstall": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev",
     "seed": "npm --prefix server run seed",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",

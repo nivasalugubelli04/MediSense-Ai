@@ -150,4 +150,55 @@ async function me(req, res) {
   }
 }
 
-module.exports = { signup, login, demoLogin, me, sanitizeUser };
+async function quickStart(req, res) {
+  try {
+    const { name, age, gender, bloodGroup, phone, guardian, location } = req.body;
+    const cleanPhone = String(phone).trim();
+    let user = await User.findOne({ phone: cleanPhone });
+
+    if (user) {
+      user.name = String(name).trim();
+      user.age = Number(age);
+      user.gender = gender || user.gender || '';
+      user.bloodGroup = bloodGroup;
+      user.guardian = {
+        name: String(guardian.name).trim(),
+        phone: String(guardian.phone).trim()
+      };
+      if (location) user.location = location;
+      user.sessionCount = (user.sessionCount || 0) + 1;
+      user.lastLogin = new Date();
+      await user.save();
+    } else {
+      const passwordHash = await bcrypt.hash(String(Date.now()) + cleanPhone, 10);
+      user = await User.create({
+        phone: cleanPhone,
+        name: String(name).trim(),
+        age: Number(age),
+        gender: gender || '',
+        bloodGroup,
+        passwordHash,
+        guardian: {
+          name: String(guardian.name).trim(),
+          phone: String(guardian.phone).trim()
+        },
+        location: location || { lat: 13.0827, lng: 80.2707 },
+        donorOptIn: true,
+        sessionCount: 1,
+        lastLogin: new Date()
+      });
+    }
+
+    const profile = await HealthProfile.findOne({ user: user._id });
+    const token = signAuthToken(user._id);
+    return res.status(200).json({
+      token,
+      user: sanitizeUser(user),
+      profile
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Could not save user details.' });
+  }
+}
+
+module.exports = { signup, quickStart, login, demoLogin, me, sanitizeUser };

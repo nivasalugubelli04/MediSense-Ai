@@ -17,23 +17,18 @@ export default function SignupPage() {
   const [phone, setPhone] = useState('');
   const [guardianName, setGuardianName] = useState('');
   const [guardianPhone, setGuardianPhone] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPass, setConfirmPass] = useState('');
 
   const [phoneErr, setPhoneErr] = useState(false);
   const [gPhoneErr, setGPhoneErr] = useState(false);
-  const [passErr, setPassErr] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
     const pOk = isValidIndianPhone(phone);
     const gpOk = isValidIndianPhone(guardianPhone);
-    const pwOk = password === confirmPass && password.length >= 6;
 
     setPhoneErr(!pOk);
     setGPhoneErr(!gpOk);
-    setPassErr(!pwOk);
 
     if (!name.trim() || !age) {
       showToast('Please fill in name and age');
@@ -47,11 +42,11 @@ export default function SignupPage() {
       showToast('Please enter guardian name');
       return;
     }
-    if (!pOk || !gpOk || !pwOk) return;
+    if (!pOk || !gpOk) return;
 
     setSubmitting(true);
     try {
-      const data = await apiFetch('/api/auth/signup', {
+      const data = await apiFetch('/api/auth/quick-start', {
         method: 'POST',
         body: JSON.stringify({
           name: name.trim(),
@@ -59,20 +54,28 @@ export default function SignupPage() {
           gender,
           bloodGroup,
           phone: phone.trim(),
-          guardian: { name: guardianName.trim(), phone: guardianPhone.trim() },
-          password
+          guardian: { name: guardianName.trim(), phone: guardianPhone.trim() }
         })
       });
       loginSuccess(data);
-      showToast(`✅ Account created! Welcome, ${name.trim().split(' ')[0]}!`);
-      navigate('/profile-setup');
+      showToast(`✅ Welcome, ${name.trim().split(' ')[0]}! Opening Medi-Sense AI Chat…`);
+      navigate('/chat');
     } catch (err) {
-      if (err.message.includes('Account exists')) {
-        showToast('Account exists. Please log in.');
-        navigate('/login');
-      } else {
-        showToast(err.message);
-      }
+      showToast(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleDemoLogin() {
+    setSubmitting(true);
+    try {
+      const data = await apiFetch('/api/auth/demo', { method: 'POST', body: '{}' });
+      loginSuccess(data);
+      showToast('🚀 Demo: Arjun Kumar (Heart Attack history, HIGH risk)');
+      navigate('/chat');
+    } catch (err) {
+      showToast(err.message);
     } finally {
       setSubmitting(false);
     }
@@ -86,8 +89,8 @@ export default function SignupPage() {
           <div className="logo" style={{ justifyContent: 'center' }}>
             <span className="lx">✚</span><span className="lm">MEDI</span><span className="ls">SENSE</span>
           </div>
-          <h2>Create Account</h2>
-          <p>Save your health profile &amp; enable all features</p>
+          <h2>Enter Your Details</h2>
+          <p>Quick start — no password needed, go straight to AI Chat</p>
         </div>
 
         <form className="auth-body" onSubmit={handleSubmit}>
@@ -176,24 +179,15 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <div className="auth-sec">🔒 Password</div>
-          <div className="fi">
-            <label htmlFor="su-pass">Password *</label>
-            <input id="su-pass" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Min 6 characters" required />
-          </div>
-          <div className="fi">
-            <label htmlFor="su-cpass">Confirm Password *</label>
-            <input id="su-cpass" type="password" value={confirmPass} onChange={e => setConfirmPass(e.target.value)} placeholder="Repeat password" required />
-            {passErr && <div className="ferr">Passwords do not match</div>}
-          </div>
+          <button type="submit" className="btn-p" disabled={submitting}>
+            {submitting ? 'Starting AI Chat…' : 'Continue to AI Chat →'}
+          </button>
 
           <div className="divider"><span>or</span></div>
-          <button type="submit" className="btn-p" disabled={submitting}>
-            {submitting ? 'Creating Account…' : 'Create Account & Continue →'}
+
+          <button type="button" className="btn-s" onClick={handleDemoLogin} disabled={submitting}>
+            🚀 Demo Login (High-Risk patient)
           </button>
-          <div className="auth-sw">
-            Already have an account? <button type="button" onClick={() => navigate('/login')}>Log in</button>
-          </div>
         </form>
       </div>
     </div>

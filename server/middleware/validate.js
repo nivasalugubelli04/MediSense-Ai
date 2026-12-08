@@ -56,10 +56,36 @@ function validateChat(req, res, next) {
   next();
 }
 
+function validateQuickStart(req, res, next) {
+  const { name, age, bloodGroup, phone, guardian } = req.body || {};
+
+  if (!name || !String(name).trim()) {
+    return res.status(400).json({ error: 'Full name is required.' });
+  }
+  const numAge = Number(age);
+  if (!numAge || numAge < 1 || numAge > 120) {
+    return res.status(400).json({ error: 'Age must be between 1 and 120.' });
+  }
+  if (!BLOOD_GROUPS.has(bloodGroup)) {
+    return res.status(400).json({ error: 'Valid blood group is required.' });
+  }
+  if (!INDIAN_PHONE_RE.test(String(phone || '').trim())) {
+    return res.status(400).json({ error: 'Enter a valid 10-digit Indian mobile number.' });
+  }
+  if (!guardian?.name || !String(guardian.name).trim()) {
+    return res.status(400).json({ error: 'Guardian name is required.' });
+  }
+  if (!INDIAN_PHONE_RE.test(String(guardian?.phone || '').trim())) {
+    return res.status(400).json({ error: 'Enter a valid 10-digit guardian mobile number.' });
+  }
+  next();
+}
+
 module.exports = {
   INDIAN_PHONE_RE,
   BLOOD_GROUPS,
   validateSignup,
+  validateQuickStart,
   validateLogin,
   validateSos,
   validateChat

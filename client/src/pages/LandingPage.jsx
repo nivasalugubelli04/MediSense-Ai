@@ -84,16 +84,13 @@ export default function LandingPage() {
 
           <div className="sp-btns">
             {user ? (
-              <button type="button" className="sp-login" onClick={() => navigate('/sos')}>
-                Open SOS Dashboard →
+              <button type="button" className="sp-login" onClick={() => navigate('/chat')}>
+                Open AI Chat →
               </button>
             ) : (
               <>
-                <button type="button" className="sp-login" onClick={() => navigate('/login')}>
-                  Login to My Account
-                </button>
-                <button type="button" className="sp-signup" onClick={() => navigate('/signup')}>
-                  Create Free Account
+                <button type="button" className="sp-login" onClick={() => navigate('/signup')}>
+                  Enter Details &amp; Start Chat →
                 </button>
                 <button type="button" className="sp-dem" onClick={handleDemoLogin}>
                   🚀 Demo Login (skip auth)

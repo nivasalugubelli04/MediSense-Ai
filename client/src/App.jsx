@@ -7,7 +7,6 @@ import DonorAlertPopup from './components/DonorAlertPopup';
 
 import LandingPage from './pages/LandingPage';
 import SignupPage from './pages/SignupPage';
-import LoginPage from './pages/LoginPage';
 import ProfileSetupPage from './pages/ProfileSetupPage';
 import SosPage from './pages/SosPage';
 import BloodPage from './pages/BloodPage';
@@ -23,7 +22,7 @@ function RequireAuth({ children }) {
       </div>
     );
   }
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/signup" replace />;
   return children;
 }
 
@@ -51,8 +50,8 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={user ? <Navigate to="/sos" replace /> : <LandingPage />} />
-      <Route path="/signup" element={user ? <Navigate to="/sos" replace /> : <SignupPage />} />
-      <Route path="/login" element={user ? <Navigate to="/sos" replace /> : <LoginPage />} />
+      <Route path="/signup" element={user ? <Navigate to="/chat" replace /> : <SignupPage />} />
+      <Route path="/login" element={<Navigate to="/signup" replace />} />
 
       <Route path="/profile-setup" element={
         <RequireAuth>

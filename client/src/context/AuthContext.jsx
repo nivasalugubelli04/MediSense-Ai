@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { io } from 'socket.io-client';
 import { TOKEN_KEY } from '../utils/constants';
 import { apiFetch } from '../utils/api';
@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
         connectSocket(data.user);
         setLoading(false);
         return;
-      } catch {
+      } catch (_err) {
         localStorage.removeItem(TOKEN_KEY);
       }
     }
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
       setUser(demo.user);
       setProfile(demo.profile || null);
       connectSocket(demo.user);
-    } catch {
+    } catch (_err) {
       setUser({
         id: '9876543210',
         phone: '9876543210',

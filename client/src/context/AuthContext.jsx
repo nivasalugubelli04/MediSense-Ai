@@ -21,8 +21,11 @@ export function AuthProvider({ children }) {
       socketRef.current = null;
     }
     if (!u) return;
+    const tok = localStorage.getItem(TOKEN_KEY) || '';
+    if (tok.startsWith('local:')) return;
 
-    const socket = io('/', { transports: ['websocket', 'polling'] });
+    const socketBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') || '/';
+    const socket = io(socketBase, { transports: ['websocket', 'polling'], reconnectionAttempts: 3 });
     socketRef.current = socket;
 
     socket.on('connect', () => {

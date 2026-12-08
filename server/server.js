@@ -19,25 +19,38 @@ const chatRoutes = require('./routes/chatRoutes');
 const bloodRoutes = require('./routes/bloodRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 
-const clientOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
-const io = new Server(server, {
-  cors: {
-    origin: [clientOrigin, 'http://127.0.0.1:5173', 'http://localhost:5000', 'http://127.0.0.1:5000'],
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    credentials: true
-  }
-});
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(s => s.trim())
+  .filter(Boolean);
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (
+      allowedOrigins.length === 0 ||
+      allowedOrigins.includes('*') ||
+      allowedOrigins.includes(origin) ||
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(null, true);
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true
+};
+
+const io = new Server(server, { cors: corsOptions });
 
 app.set('io', io);
 
 // Security & Parsing Middleware
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({
-  origin: [clientOrigin, 'http://127.0.0.1:5173', 'http://localhost:5000', 'http://127.0.0.1:5000'],
-  credentials: true
-}));
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '8mb' }));
 app.use('/api', apiLimiter);
 

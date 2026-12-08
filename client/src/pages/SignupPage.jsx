@@ -42,7 +42,14 @@ export default function SignupPage() {
       showToast('Please enter guardian name');
       return;
     }
-    if (!pOk || !gpOk) return;
+    if (!pOk) {
+      showToast('Enter a valid 10-digit Indian mobile number (starting with 6-9)');
+      return;
+    }
+    if (!gpOk) {
+      showToast('Enter a valid 10-digit guardian mobile number (starting with 6-9)');
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -59,7 +66,7 @@ export default function SignupPage() {
       });
       loginSuccess(data);
       showToast(`✅ Welcome, ${name.trim().split(' ')[0]}! Opening Medi-Sense AI Chat…`);
-      navigate('/chat');
+      navigate('/chat', { replace: true });
     } catch (err) {
       showToast(err.message);
     } finally {

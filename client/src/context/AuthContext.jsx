@@ -79,8 +79,25 @@ export function AuthProvider({ children }) {
       setProfile(demo.profile || null);
       connectSocket(demo.user);
     } catch {
-      setUser(null);
-      setProfile(null);
+      setUser({
+        id: '9876543210',
+        phone: '9876543210',
+        name: 'Arjun Kumar',
+        age: 45,
+        gender: 'Male',
+        bloodGroup: 'B+',
+        guardian: { name: 'Priya Kumar (Wife)', phone: '9876543211' },
+        location: { lat: 13.0827, lng: 80.2707 },
+        donorOptIn: true,
+        sessionCount: 5
+      });
+      setProfile({
+        conditions: ['heart', 'bp', 'diabetes'],
+        emergencies: ['mi'],
+        medications: ['Aspirin 75mg', 'Atenolol 50mg', 'Metformin 500mg'],
+        allergies: 'Ibuprofen',
+        riskLevel: 'HIGH'
+      });
     } finally {
       setLoading(false);
     }

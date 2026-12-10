@@ -505,6 +505,26 @@ const DISEASE_KNOWLEDGE_BASE = [
     ],
     recommendedTests: ['12-Lead ECG (to exclude cardiac etiology)', 'Thyroid Function Test'],
     medCautionTags: []
+  },
+  {
+    id: 'hand_palm_tendon_strain',
+    name: 'Palmar Strain / Flexor Tendonitis / Soft-Tissue Tenderness',
+    category: 'musculoskeletal_hand',
+    icdHint: 'M65 / S63',
+    specialty: 'Orthopedics / Hand Medicine',
+    hospitalRecommendation: 'MIOT International Orthopedics or Ganga Hand & Microsurgery Clinic',
+    primarySymptoms: ['hand pain', 'palm pain', 'center of palm', 'wrist pain', 'finger pain', 'thumb pain', 'pressing tenderness'],
+    secondarySymptoms: ['swelling', 'stiffness', 'grip pain', 'tingling fingers', 'clicking finger'],
+    redFlags: ['unable to move fingers', 'spreading warmth redness', 'deformity', 'pus', 'sudden arm weakness'],
+    baseUrgency: 'LOW',
+    summary: 'Localized pain in the center of the palm—especially aggravated by direct pressure or gripping—commonly relates to flexor tendon sheath inflammation (tendonitis/early trigger finger), repetitive palmar strain or deep bruising, small ganglion cysts, or localized nerve irritation.',
+    firstAidTips: [
+      'Rest the hand from repetitive gripping, heavy lifting, or leaning on the palm',
+      'Apply a cloth-wrapped cool pack for 10–15 minutes if swollen or tender after recent strain',
+      'Seek prompt evaluation if fingers lock/cannot extend, numbness/tingling spreads, or redness, warmth, or fever develops'
+    ],
+    recommendedTests: ['Focused Hand & Tendon Exam', 'Hand X-Ray (if trauma)', 'High-Resolution Ultrasound / Nerve Conduction Study if numbness persists'],
+    medCautionTags: ['nsaid_allergy_check']
   }
 ];
 

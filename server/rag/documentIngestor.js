@@ -193,6 +193,8 @@ function runIngestionPipeline(extraRecords = []) {
         publishedDate: doc.publishedDate,
         license: doc.license,
         keywords: doc.keywords || [],
+        anatomicalRegions: doc.anatomicalRegions || [],
+        topics: doc.topics || [],
         outdatedWarning: Boolean(doc.outdatedWarning),
         content: part
       });

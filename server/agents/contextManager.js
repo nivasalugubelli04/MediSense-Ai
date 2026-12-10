@@ -55,7 +55,12 @@ function extractConversationContext({ text, history = [], user, profile, languag
   const severityMatch = normalizedCombined.match(/\b(10|[1-9])\s*(?:\/\s*10|out of 10)?\b|mild|moderate|severe|slight|slightly|unbearable|worst/i);
   const tempMatch = normalizedCombined.match(/\b(9[89]|10[0-6](?:\.\d)?)\s*(?:f|°f|c|°c)?\b/i);
 
-  const locationKeywords = ['forehead', 'temple', 'temples', 'back of head', 'one side', 'left arm', 'right arm', 'lower right', 'upper stomach', 'chest', 'throat', 'flank', 'lower back', 'ankle', 'knee', 'neck', 'eye', 'behind eyes'];
+  const locationKeywords = [
+    'central palm', 'palm', 'back of hand', 'fingers', 'thumb', 'wrist', 'hand',
+    'forehead', 'temple', 'temples', 'back of head', 'one side', 'left arm', 'right arm',
+    'lower right', 'upper stomach', 'stomach', 'abdomen', 'belly', 'chest', 'throat',
+    'flank', 'lower back', 'ankle', 'knee', 'neck', 'eye', 'behind eyes', 'shoulder', 'elbow', 'foot'
+  ];
   const locationsFound = locationKeywords.filter(loc => normalizedCombined.includes(loc));
 
   const conditions = (profile?.conditions || []).map(id => CONDITION_LABELS[id] || id);

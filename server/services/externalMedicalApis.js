@@ -90,6 +90,7 @@ async function queryOpenFdaDrugLabel(drugName) {
     return {
       genericName: hit.openfda?.generic_name?.[0] || cleanName,
       brandNames: (hit.openfda?.brand_name || []).slice(0, 4),
+      drugCategory: (hit.openfda?.pharm_class_epc || hit.openfda?.pharm_class_moa || []).slice(0, 2),
       route: (hit.openfda?.route || []).slice(0, 3),
       indications: pick(hit.indications_and_usage || hit.purpose),
       warnings: pick(hit.boxed_warning || hit.warnings || hit.warnings_and_cautions),
@@ -97,6 +98,8 @@ async function queryOpenFdaDrugLabel(drugName) {
       contraindications: pick(hit.contraindications),
       interactions: pick(hit.drug_interactions),
       precautions: pick(hit.precautions || hit.do_not_use || hit.ask_doctor),
+      agePrecautions: pick(hit.pediatric_use || hit.geriatric_use),
+      pregnancyPrecautions: pick(hit.pregnancy || hit.nursing_mothers),
       source: 'openFDA Official Drug Label (U.S. FDA)',
       url: `https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=${encodeURIComponent(cleanName)}`,
       publishedDate: hit.effective_time || new Date().toISOString().slice(0, 10)

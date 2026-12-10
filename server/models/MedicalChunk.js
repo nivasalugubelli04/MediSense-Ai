@@ -13,7 +13,10 @@ const medicalChunkSchema = new mongoose.Schema({
   url: { type: String, default: '' },
   publishedDate: { type: String, default: '' },
   content: { type: String, required: true },
-  keywords: { type: [String], default: [] }
+  keywords: { type: [String], default: [] },
+  anatomicalRegions: { type: [String], default: [] },
+  topics: { type: [String], default: [] },
+  embedding: { type: [Number], default: undefined }
 }, { collection: 'medical_chunks', timestamps: true });
 
 medicalChunkSchema.index({ title: 'text', content: 'text' });

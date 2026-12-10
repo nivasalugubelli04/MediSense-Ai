@@ -32,8 +32,8 @@ function isMedicineIntent(text = '') {
   return /\b(medicine|medication|drug|tablet|pill|capsule|antibiotic|side effect|dosage|dose|contraindication|interaction|prescription|pharmacy|rxnorm|fda)\b/i.test(lower);
 }
 
-async function runMedicineAgent({ ctx }) {
-  const drugName = extractMedicineQuery(ctx.currentText);
+async function runMedicineAgent({ ctx, nlu, historyContext }) {
+  const drugName = extractMedicineQuery(ctx.currentText.replace(/\bparacetmol\b/gi, 'paracetamol'));
   const fdaQueryName = drugName === 'paracetamol' ? 'acetaminophen' : drugName === 'salbutamol' ? 'albuterol' : drugName;
 
   let [fdaLabel, rxInfo, medlineDocs] = await Promise.all([
@@ -72,7 +72,7 @@ async function runMedicineAgent({ ctx }) {
 
   const ragHits = vectorStore.search(`${ctx.currentText} ${drugName || ''} medication safety`, { topK: 2 });
 
-  const safetyNotes = [];
+  const safetyNotes = [...(historyContext?.safetyFlags || [])];
   const allergiesLower = (ctx.profileMeta.allergies || '').toLowerCase();
   const condSet = new Set(ctx.profileMeta.conditionIds);
   for (const rule of MEDICATION_SAFETY_RULES) {
@@ -87,8 +87,9 @@ async function runMedicineAgent({ ctx }) {
   const citations = [];
 
   if (fdaLabel) {
+    const fdaTitle = `FDA Drug Label: ${fdaLabel.genericName}${fdaLabel.brandNames?.length ? ' (' + fdaLabel.brandNames.slice(0, 2).join(', ') + ')' : ''}`;
     evidence.push({
-      title: `FDA Drug Label: ${fdaLabel.genericName}${fdaLabel.brandNames?.length ? ' (' + fdaLabel.brandNames.slice(0, 2).join(', ') + ')' : ''}`,
+      title: fdaTitle,
       source: fdaLabel.source,
       url: fdaLabel.url,
       publishedDate: fdaLabel.publishedDate,
@@ -100,18 +101,19 @@ async function runMedicineAgent({ ctx }) {
         fdaLabel.interactions ? `Drug Interactions: ${fdaLabel.interactions}` : null
       ].filter(Boolean).join(' | ')
     });
-    citations.push({ title: `FDA Label: ${fdaLabel.genericName}`, source: fdaLabel.source, url: fdaLabel.url, publishedDate: fdaLabel.publishedDate });
+    citations.push({ title: fdaTitle, source: fdaLabel.source, url: fdaLabel.url, publishedDate: fdaLabel.publishedDate });
   }
 
   if (rxInfo) {
+    const rxTitle = `RxNorm Terminology: ${rxInfo.name} (RxCUI ${rxInfo.rxcui})`;
     evidence.push({
-      title: `RxNorm Terminology: ${rxInfo.name} (RxCUI ${rxInfo.rxcui})`,
+      title: rxTitle,
       source: rxInfo.source,
       url: rxInfo.url,
       publishedDate: '2025',
       content: `Standardized RxNorm concept ${rxInfo.name} (RxCUI: ${rxInfo.rxcui}${rxInfo.tty ? ', term type: ' + rxInfo.tty : ''}).`
     });
-    citations.push({ title: `RxNorm: ${rxInfo.name}`, source: rxInfo.source, url: rxInfo.url, publishedDate: '2025' });
+    citations.push({ title: rxTitle, rxcui: rxInfo.rxcui, source: rxInfo.source, url: rxInfo.url, publishedDate: '2025' });
   }
 
   for (const mp of medlineDocs) {
@@ -125,8 +127,12 @@ async function runMedicineAgent({ ctx }) {
 
   let fallbackReply = '';
   const asksNonExistent = /\b(does not exist|nonexistent|fake|made up|fictional)\b/i.test(ctx.currentText);
+  let finalEvidence = evidence;
+  let finalCitations = citations;
   if (asksNonExistent || (!drugName && !fdaLabel && medlineDocs.length === 0)) {
     fallbackReply = `I searched our verified medicine sources (**openFDA Official Drug Labels**, **RxNorm**, and **MedlinePlus**), and I **cannot verify** this medicine or find a real approved drug record matching your query.\n\nTo avoid inventing medical or drug information, I will not guess uses, side effects, or dosages for an unverified or nonexistent medicine. If you have a real prescription or tablet name, please share its exact generic or brand spelling or consult a licensed pharmacist.\n\n⚠️ *Safety Note:* I cannot prescribe medicines or invent dosages. Always verify medications with a qualified doctor or pharmacist.`;
+    finalEvidence = [];
+    finalCitations = [];
   } else {
     const labelTitle = fdaLabel ? `${fdaLabel.genericName}${fdaLabel.brandNames?.length ? ` (brands include ${fdaLabel.brandNames.slice(0, 3).join(', ')})` : ''}` : (drugName || 'Requested Medicine');
     const lines = [`💊 **Medicine Reference Overview — ${labelTitle}**`];
@@ -135,11 +141,14 @@ async function runMedicineAgent({ ctx }) {
       lines.push(`\n🛡️ **Prescribing & Dosage Safety Boundary:** I cannot prescribe medication, determine your personal dose, or advise you to start or stop any prescription drug. Only your treating doctor or pharmacist can personalize dosing safely.`);
     }
     if (fdaLabel) {
+      if (fdaLabel.drugCategory?.length) lines.push(`\n**Drug Category:** ${fdaLabel.drugCategory.join(', ')}`);
       if (fdaLabel.indications) lines.push(`\n**General Approved Uses [1]:** ${fdaLabel.indications}`);
-      if (fdaLabel.sideEffects) lines.push(`\n**Common / Reported Side Effects [1]:** ${fdaLabel.sideEffects}`);
-      if (fdaLabel.warnings || fdaLabel.precautions) lines.push(`\n**Precautions & Warnings [1]:** ${fdaLabel.warnings || fdaLabel.precautions}`);
+      if (fdaLabel.sideEffects) lines.push(`\n**Common / Reported Side Effects & Serious Risks [1]:** ${fdaLabel.sideEffects}`);
+      if (fdaLabel.warnings || fdaLabel.precautions) lines.push(`\n**Official Usage Precautions & Warnings [1]:** ${fdaLabel.warnings || fdaLabel.precautions}`);
       if (fdaLabel.contraindications) lines.push(`\n**Contraindications [1]:** ${fdaLabel.contraindications}`);
-      if (fdaLabel.interactions) lines.push(`\n**Known Interactions [1]:** ${fdaLabel.interactions}`);
+      if (fdaLabel.interactions) lines.push(`\n**Known Drug Interactions [1]:** ${fdaLabel.interactions}`);
+      if (fdaLabel.agePrecautions) lines.push(`\n**Age-Related Precautions [1]:** ${fdaLabel.agePrecautions}`);
+      if (fdaLabel.pregnancyPrecautions) lines.push(`\n**Pregnancy & Lactation Precautions [1]:** ${fdaLabel.pregnancyPrecautions}`);
       if (fdaLabel.route?.length) lines.push(`\n**Documented Routes / Formulations:** ${fdaLabel.route.join(', ')}`);
     } else if (medlineDocs.length) {
       lines.push(`\n**Verified Summary [1]:** ${medlineDocs[0].content}`);
@@ -157,8 +166,8 @@ async function runMedicineAgent({ ctx }) {
 
   return {
     agentName: 'Medicine Information Agent',
-    evidence,
-    citations,
+    evidence: finalEvidence,
+    citations: finalCitations,
     safetyDirectives: [
       'NEVER prescribe medicines, invent dosages, or advise starting/stopping prescription medication.',
       'Clearly distinguish general reference label information from personal medical advice.',

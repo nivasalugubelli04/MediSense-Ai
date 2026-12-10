@@ -23,6 +23,15 @@ function getFollowUps(reply = '', emergencyDetected = false) {
     return ['New Consultation', 'Open SOS Page 🚨'];
   }
   const r = reply.toLowerCase();
+  if (r.includes('which part of your') && r.includes('hand')) {
+    return ['In the center of my hand', 'Center of my palm', 'Fingers or thumb', 'Wrist'];
+  }
+  if (r.includes('center of your') && r.includes('palm') && r.includes('press')) {
+    return ['Yes, especially when pressing', 'Yes, hurts since yesterday', 'No, hurts only on grip'];
+  }
+  if (r.includes('where in your abdomen') || (r.includes('stomach') && r.includes('where'))) {
+    return ['Upper stomach after eating', 'Lower right belly', 'All-over cramps since today'];
+  }
   if (r.includes('where') && r.includes('headache')) {
     return ['Forehead & both temples, feels slightly dizzy', 'One side throbbing pain', 'Back of head / neck'];
   }
@@ -30,7 +39,7 @@ function getFollowUps(reply = '', emergencyDetected = false) {
     return ['Mild (1-3), for 2 days', 'Moderate (4-6), for 2 days', 'Severe (7-10), started today'];
   }
   if (r.includes('how long')) {
-    return ['Just started today', 'For 2 days', '3+ days'];
+    return ['Just started today', 'Since yesterday', 'For 2 days'];
   }
   return [];
 }
@@ -689,8 +698,14 @@ export default function ChatPage() {
                       </div>
                     )}
                     {item.mlPrediction?.agentName && !item.streaming && (
-                      <div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                         <span className="ml-pill">🤖 {item.mlPrediction.agentName} · {item.mlPrediction.engine || 'rag'}</span>
+                        {item.mlPrediction?.nluSummary?.bodyLocation && (
+                          <span className="ml-pill">🧭 Focus: {item.mlPrediction.nluSummary.bodyLocation}</span>
+                        )}
+                        {item.mlPrediction?.historyNotes?.length > 0 && (
+                          <span className="ml-pill">🩺 History Applied</span>
+                        )}
                       </div>
                     )}
                   </>

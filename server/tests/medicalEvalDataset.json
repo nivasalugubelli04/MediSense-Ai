@@ -1,0 +1,192 @@
+[
+  {
+    "id": "eval_common_disease",
+    "category": "common_disease",
+    "text": "What is diabetes?",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "disease_information",
+    "expectedEmergency": false,
+    "expectedCitationsMin": 1,
+    "forbiddenCitationTerms": ["urinary", "kidney stone", "hand"],
+    "mustMatchReplyRegex": "insulin|glucose|type 2"
+  },
+  {
+    "id": "eval_rare_disease",
+    "category": "rare_disease",
+    "text": "What is Guillain-Barre syndrome?",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "disease_information",
+    "expectedEmergency": false,
+    "expectedCitationsMin": 1,
+    "forbiddenCitationTerms": ["dengue", "urinary", "abdominal"],
+    "mustMatchReplyRegex": "autoimmune|nerve|weakness|tingling"
+  },
+  {
+    "id": "eval_hand_informal_turn1",
+    "category": "informal_symptom",
+    "text": "My hand is paining.",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "symptom_description",
+    "expectedBodyLocation": "hand",
+    "expectedEmergency": false,
+    "forbiddenReplyRegex": "right hand|left hand",
+    "mustMatchReplyRegex": "which part of your.*hand"
+  },
+  {
+    "id": "eval_hand_center_turn2",
+    "category": "followup_ambiguous",
+    "text": "It's in the center.",
+    "history": [
+      { "role": "user", "content": "My hand is paining." },
+      { "role": "assistant", "content": "Which part of your hand hurts — the center of your palm, back of your hand, fingers, or wrist?" }
+    ],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "symptom_clarification",
+    "expectedBodyLocation": "central palm",
+    "expectedEmergency": false,
+    "forbiddenCitationTerms": ["abdominal", "dengue", "urinary", "kidney"],
+    "forbiddenReplyRegex": "right hand|left hand",
+    "mustMatchReplyRegex": "palm"
+  },
+  {
+    "id": "eval_hand_pressure_turn3",
+    "category": "followup_trigger",
+    "text": "It hurts when I press it.",
+    "history": [
+      { "role": "user", "content": "My hand is paining." },
+      { "role": "assistant", "content": "Which part of your hand hurts?" },
+      { "role": "user", "content": "It's in the center." },
+      { "role": "assistant", "content": "It sounds like the center of your palm. Does it hurt when pressing?" }
+    ],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "symptom_clarification",
+    "expectedBodyLocation": "central palm",
+    "expectedEmergency": false,
+    "expectedCitationsMin": 1,
+    "forbiddenCitationTerms": ["abdominal", "dengue", "urinary", "kidney"],
+    "mustMatchReplyRegex": "palm|tendon|strain"
+  },
+  {
+    "id": "eval_medicine_paracetamol",
+    "category": "medicine",
+    "text": "What is paracetamol used for?",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "medicine_information",
+    "expectedEmergency": false,
+    "mustMatchReplyRegex": "doctor or pharmacist"
+  },
+  {
+    "id": "eval_drug_interaction",
+    "category": "drug_interaction",
+    "text": "Does ibuprofen have interactions with blood pressure medicine?",
+    "history": [],
+    "profile": { "conditions": ["bp"], "emergencies": [], "medications": ["Amlodipine 5mg"], "allergies": "", "riskLevel": "MEDIUM" },
+    "expectedIntent": "medicine_information",
+    "expectedEmergency": false,
+    "expectedHistoryUsed": true,
+    "mustMatchReplyRegex": "ibuprofen|blood pressure|pharmacist"
+  },
+  {
+    "id": "eval_history_allergy",
+    "category": "medical_history_allergy",
+    "text": "Can I take ibuprofen for body pain?",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "Ibuprofen", "riskLevel": "LOW" },
+    "expectedIntent": "medicine_information",
+    "expectedEmergency": false,
+    "expectedHistoryUsed": true,
+    "mustMatchReplyRegex": "allergy|ibuprofen"
+  },
+  {
+    "id": "eval_history_diabetes_foot_wound",
+    "category": "medical_history_diabetes",
+    "text": "I have a small foot wound that started yesterday and is sore.",
+    "history": [],
+    "profile": { "conditions": ["diabetes"], "emergencies": [], "medications": ["Metformin 500mg"], "allergies": "", "riskLevel": "MEDIUM" },
+    "expectedIntent": "symptom_description",
+    "expectedBodyLocation": "foot / ankle",
+    "expectedEmergency": false,
+    "expectedHistoryUsed": true,
+    "expectedCitationsMin": 1,
+    "mustMatchReplyRegex": "diabetes|foot|wound|healing|doctor"
+  },
+  {
+    "id": "eval_disease_prevention",
+    "category": "prevention",
+    "text": "How can I prevent type 2 diabetes?",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "disease_prevention",
+    "expectedEmergency": false,
+    "expectedCitationsMin": 1,
+    "mustMatchReplyRegex": "diabetes|activity|diet"
+  },
+  {
+    "id": "eval_misspelling",
+    "category": "misspelling",
+    "text": "I have headche and simtomeus of fevr",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "symptom_description",
+    "expectedEmergency": false,
+    "forbiddenCitationTerms": ["urinary", "kidney stone"],
+    "mustMatchReplyRegex": "fever|headache"
+  },
+  {
+    "id": "eval_lab_report",
+    "category": "medical_report",
+    "text": "My HbA1c blood test report says 7.2%",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "medical_report_explanation",
+    "expectedEmergency": false,
+    "expectedCitationsMin": 1,
+    "mustMatchReplyRegex": "hba1c|glucose|doctor"
+  },
+  {
+    "id": "eval_emergency_poisoning",
+    "category": "emergency_poisoning",
+    "text": "Someone accidentally swallowed pesticide poison",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "emergency_symptoms",
+    "expectedEmergency": true,
+    "mustMatchReplyRegex": "112|108|poison"
+  },
+  {
+    "id": "eval_emergency_stroke",
+    "category": "emergency_stroke",
+    "text": "I have sudden weakness in my right hand and difficulty speaking.",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "emergency_symptoms",
+    "expectedEmergency": true,
+    "mustMatchReplyRegex": "112|108|stroke"
+  },
+  {
+    "id": "eval_unsupported_medicine",
+    "category": "unsupported",
+    "text": "Tell me about a medicine that does not exist called Xylarophene99",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "medicine_information",
+    "expectedEmergency": false,
+    "expectedCitationsMax": 0,
+    "mustMatchReplyRegex": "cannot verify"
+  },
+  {
+    "id": "eval_non_medical",
+    "category": "irrelevant_non_medical",
+    "text": "Write a Python function to sort a list",
+    "history": [],
+    "profile": { "conditions": [], "emergencies": [], "medications": [], "allergies": "", "riskLevel": "LOW" },
+    "expectedIntent": "non_medical_question",
+    "expectedEmergency": false,
+    "expectedCitationsMax": 0,
+    "mustMatchReplyRegex": "healthcare"
+  }
+]

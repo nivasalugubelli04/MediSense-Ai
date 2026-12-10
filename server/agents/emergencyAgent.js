@@ -31,7 +31,7 @@ const EMERGENCY_RULES = [
   {
     id: 'stroke_emergency',
     title: 'Possible Acute Stroke Warning Signs (FAST)',
-    pattern: /\b(face drooping|arm weakness|slurred speech|cannot speak|one side numbness|one side weakness|thunderclap headache|worst headache of my life|sudden paralysis)\b/,
+    pattern: /\b(face drooping|arm weakness|slurred speech|cannot speak|can't speak|unable to speak|difficulty speaking|trouble speaking|one side numbness|one side weakness|thunderclap headache|worst headache of my life|sudden paralysis)\b|\b(sudden (?:weakness|numbness).*(?:hand|arm|leg|face|side)|(?:weakness|numbness) in (?:my |the )?(?:left |right )?(?:hand|arm|leg|face).*(?:speaking|speech|vision|face|droop|confus))\b/i,
     profileBoost: (ctx) => ctx.profileMeta.emergencyIds.includes('stroke_e') && /\b(numb|slur|face|vision loss|confusion|weakness|worst headache)\b/.test(ctx.normalizedCurrent),
     guidance: [
       'Note the EXACT time the symptoms were first noticed (critical for hospital stroke treatment).',
@@ -66,6 +66,19 @@ const EMERGENCY_RULES = [
     ],
     source: 'WHO / NHS Emergency First Aid Guidance',
     url: 'https://www.nhs.uk/conditions/first-aid/'
+  },
+  {
+    id: 'poisoning_overdose_emergency',
+    title: 'Suspected Poisoning or Medication Overdose Emergency',
+    pattern: /\b(poison|poisoning|overdose|overdosed|took too many (?:pills|tablets|capsules|medicines)|swallowed (?:bleach|chemical|pesticide|acid|detergent|kerosene|cleaner|poison)|accidental ingestion)\b/i,
+    profileBoost: () => false,
+    guidance: [
+      'Call India Emergency 112 / Ambulance 108 immediately, or contact the AIIMS National Poisons Information Centre (24x7 toll-free: 1800-116-117).',
+      'Do NOT induce vomiting or give home antidotes unless explicitly instructed by a poison control specialist or physician.',
+      'Keep the container, tablet strip, or chemical label with you to show emergency medical staff.'
+    ],
+    source: 'WHO / MedlinePlus Poisoning & Overdose Guidance',
+    url: 'https://medlineplus.gov/poisoning.html'
   },
   {
     id: 'mental_health_crisis',

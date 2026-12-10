@@ -128,6 +128,8 @@ export function AuthProvider({ children }) {
     setDonorAlert(null);
   }, []);
 
+  const getSocket = useCallback(() => socketRef.current, []);
+
   return (
     <AuthContext.Provider value={{
       user,
@@ -138,6 +140,7 @@ export function AuthProvider({ children }) {
       donorAlert,
       setDonorAlert,
       socketTick,
+      getSocket,
       loginSuccess,
       logout
     }}>

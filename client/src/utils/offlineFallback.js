@@ -1,5 +1,6 @@
 import { HOSPITALS_FALLBACK, calculateRiskClient, TOKEN_KEY } from './constants';
 import { haversine } from './geo';
+import { runClientClinicalAgent, DISEASE_DATASET, SYMPTOM_SYNONYMS } from './medicalDatasets';
 
 const LS_USERS = 'ms_fb_users_v1';
 const LS_PROFILES = 'ms_fb_profiles_v1';
@@ -36,55 +37,6 @@ function getCurrentPhoneFromToken() {
   const tok = localStorage.getItem(TOKEN_KEY) || '';
   if (tok.startsWith('local:')) return tok.slice(6);
   return '9876543210';
-}
-
-function buildFallbackChatReply(text, imageBase64, user, profile, history) {
-  const lower = (text || '').toLowerCase();
-  const nm = user?.name ? user.name.split(' ')[0] : 'there';
-  const hasMI = profile?.emergencies?.includes('mi');
-  const hasDM = profile?.conditions?.includes('diabetes');
-  const hasBP = profile?.conditions?.includes('bp');
-
-  let turns = 0;
-  let priorTriad = false;
-  for (let i = history.length - 1; i >= 0; i--) {
-    if (history[i].role === 'assistant' && history[i].content.includes('---TRIAD START---')) {
-      priorTriad = true;
-      break;
-    }
-    if (history[i].role === 'user') turns++;
-  }
-
-  if (priorTriad && /tell me more/i.test(lower)) {
-    return `Here are key red flags & safety notes:\n\n🚨 Watch for worsening chest pain, difficulty breathing, confusion, fainting, or fever >103°F.\n💊 Allergies avoided: ${profile?.allergies || 'None recorded'}.\n\n⚠️ AI triage only — always consult a qualified doctor.`;
-  }
-
-  if (hasMI && /chest|breath|arm|jaw|tight/.test(lower)) {
-    return `---TRIAD START---\n🔴 RISK LEVEL: HIGH\n${nm} has Heart Attack history — chest symptoms are CRITICAL.\n\n💡 HEALTH TIPS:\n• STOP all activity immediately\n• Loosen tight clothing\n• Chew Aspirin 325mg if not allergic to it\n\n⚡ URGENCY: CRITICAL — call 108 or use SOS NOW\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.`;
-  }
-
-  if (/chest|breath|heart|tight/.test(lower)) {
-    return `---TRIAD START---\n🔴 RISK LEVEL: HIGH\nChest/breathing symptoms need immediate evaluation.\n\n💡 HEALTH TIPS:\n• Stop all activity\n• Loosen clothing\n• Do not drive yourself\n\n⚡ URGENCY: CRITICAL — go to ER immediately\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.`;
-  }
-
-  if (hasDM && /dizzy|shak|sweat|confus|sugar/.test(lower)) {
-    return `---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nDiabetic patient — possible hypoglycemia.\n\n💡 HEALTH TIPS:\n• Check blood glucose NOW\n• Take 15g fast carbs if <70mg/dL\n• Rest and recheck in 15 minutes\n\n⚡ URGENCY: HIGH — see doctor today if not improving\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.`;
-  }
-
-  if (imageBase64) {
-    return `---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nUploaded symptom image reviewed. Monitor for spreading redness, warmth, or bleeding.\n\n💡 HEALTH TIPS:\n• Keep the area clean and dry\n• Avoid scratching or unverified home pastes\n• Seek urgent care if swelling spreads or bleeding continues\n\n⚡ URGENCY: MEDIUM — consult a physician today\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.`;
-  }
-
-  const severe = /7-10|7–10|severe|3\+ days|vomiting/.test(lower);
-  if (turns === 0 && !severe) {
-    if (/fever|temp/.test(lower)) return 'What symptoms are you experiencing in detail?\n\n• How high is your temperature and how long has it lasted?\n• What is your discomfort/pain level (1-10)?';
-    if (/stomach|nausea|vomit/.test(lower)) return 'To evaluate your stomach symptoms:\n\n• How severe is the pain (1-10)?\n• How long has it lasted?\n• Are you experiencing vomiting or fever?';
-    if (/head|migraine/.test(lower)) return `${hasBP ? 'With Hypertension in your profile, let us check carefully:\n\n' : ''}• What is your pain level (1-10)?\n• How long has the headache lasted?`;
-    return 'To give you accurate triage:\n\n• What is your pain level (1-10)?\n• How long has this lasted?\n• Any fever, nausea, or breathing trouble?';
-  }
-
-  const rk = severe || profile?.riskLevel === 'HIGH' ? 'MEDIUM' : 'LOW';
-  return `---TRIAD START---\n${rk === 'MEDIUM' ? '🟠' : '🟢'} RISK LEVEL: ${rk}\nBased on your reported symptoms and profile, ${rk === 'MEDIUM' ? 'a same-day clinic evaluation is recommended.' : 'monitor closely and rest at home.'}\n\n💡 HEALTH TIPS:\n• Rest and stay well-hydrated\n• Monitor symptoms for any worsening\n• Consult a qualified doctor before new medications\n\n⚡ URGENCY: ${rk} — ${rk === 'MEDIUM' ? 'see a doctor within 24 hours' : 'home care and monitor'}\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.`;
 }
 
 export async function handleOfflineApi(url, options = {}) {
@@ -215,26 +167,66 @@ export async function handleOfflineApi(url, options = {}) {
     return { sessions: sessions[phone] || [] };
   }
 
+  if (path === '/api/ml/metrics' || path === '/api/knowledge/stats') {
+    return {
+      rag: { totalChunks: 37, uniqueSources: ['WHO', 'CDC', 'MedlinePlus (NIH)', 'NIDDK', 'openFDA'] },
+      llm: { configured: false, provider: 'openai', model: 'gpt-4o-mini', missingReason: 'Backend server unavailable — offline fallback mode active.' },
+      db: { connected: false, mode: 'offline-localStorage', dbName: 'medisense' },
+      externalApis: ['MedlinePlus (NIH/NLM)', 'openFDA Drug Labels', 'RxNorm (NIH/NLM)', 'PubMed E-utilities (NCBI)'],
+      datasets: { diseasesCount: DISEASE_DATASET.length, symptomSynonymsCount: Object.keys(SYMPTOM_SYNONYMS).length }
+    };
+  }
+
+  if (path === '/api/conversations' && method === 'GET') {
+    const chats = readMap(LS_CHATS);
+    const hist = chats[phone] || [];
+    if (!hist.length) return { conversations: [] };
+    return {
+      conversations: [{ _id: 'local_conv_1', title: hist[0]?.content?.slice(0, 60) || 'Health Consultation', messageCount: hist.length, lastMessageAt: hist[hist.length - 1]?.createdAt || new Date().toISOString() }]
+    };
+  }
+
+  if (path === '/api/conversations' && method === 'POST') {
+    const chats = readMap(LS_CHATS);
+    chats[phone] = [];
+    writeMap(LS_CHATS, chats);
+    return {
+      conversation: { _id: 'local_conv_' + Date.now(), title: body.title || 'New Health Consultation', messageCount: 0, lastMessageAt: new Date().toISOString() }
+    };
+  }
+
+  if (/^\/api\/conversations\/[^/]+\/messages$/.test(path) && method === 'GET') {
+    const chats = readMap(LS_CHATS);
+    return { conversation: { _id: path.split('/')[3], title: 'Health Consultation' }, messages: chats[phone] || [] };
+  }
+
   if (path === '/api/chat' && method === 'POST') {
     const chats = readMap(LS_CHATS);
     const sessions = readMap(LS_SESSIONS);
     const hist = chats[phone] || [];
-    const reply = buildFallbackChatReply(body.text, body.imageBase64, user, profile, hist);
+    const agentOut = runClientClinicalAgent({
+      text: body.text,
+      imageBase64: body.imageBase64,
+      imageMetrics: body.imageMetrics,
+      user,
+      profile,
+      history: hist,
+      language: body.language || 'en-IN'
+    });
 
     const nextHist = [
       ...hist,
       { _id: Date.now() + 'u', role: 'user', content: body.text || '[Symptom image attached]', imageDataUrl: body.imageBase64 ? `data:${body.mimeType || 'image/jpeg'};base64,${body.imageBase64}` : null, createdAt: new Date().toISOString() },
-      { _id: Date.now() + 'a', role: 'assistant', content: reply, createdAt: new Date().toISOString() }
+      { _id: Date.now() + 'a', role: 'assistant', content: agentOut.reply, mlPrediction: agentOut.mlPrediction, createdAt: new Date().toISOString() }
     ].slice(-30);
     chats[phone] = nextHist;
     writeMap(LS_CHATS, chats);
 
-    const risk = reply.includes('HIGH') || reply.includes('CRITICAL') ? 'HIGH' : reply.includes('MEDIUM') ? 'MEDIUM' : 'LOW';
-    const nextSess = [{ _id: Date.now() + 's', summary: (body.text || 'Image analysis').slice(0, 60), risk, ts: new Date().toISOString() }, ...(sessions[phone] || [])].slice(0, 20);
+    const nextSess = [{ _id: Date.now() + 's', summary: (body.text || 'Image analysis').slice(0, 60), risk: agentOut.risk, ts: new Date().toISOString() }, ...(sessions[phone] || [])].slice(0, 20);
     sessions[phone] = nextSess;
     writeMap(LS_SESSIONS, sessions);
 
-    return { reply, risk, sessions: nextSess };
+    return { ...agentOut, sessions: nextSess };
   }
 
   if (path === '/api/blood/donors') {

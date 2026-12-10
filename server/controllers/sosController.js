@@ -1,5 +1,7 @@
 const Hospital = require('../models/Hospital');
 const HealthProfile = require('../models/HealthProfile');
+const EmergencyEvent = require('../models/EmergencyEvent');
+const AuditLog = require('../models/AuditLog');
 const { rankHospitals } = require('../services/geoService');
 const { sendGuardianEmergencyAlert } = require('../services/twilioService');
 const { CHENNAI_HOSPITALS } = require('../data/hospitals');
@@ -51,6 +53,29 @@ async function triggerSos(req, res) {
       profile,
       hospital
     });
+
+    await EmergencyEvent.create({
+      user: req.user._id,
+      triggerSource: 'sos-button',
+      ruleId: 'sos-manual',
+      title: 'Manual SOS Emergency Dispatch',
+      hospitalName: hospital?.name || '',
+      hospitalPhone: hospital?.phone || '',
+      coords: { lat, lng },
+      emergencyNumbers: ['112', '108'],
+      guardianNotified: Boolean(guardianAlert?.sent),
+      guardianDeliveryMode: guardianAlert?.mode || 'simulated',
+      status: 'sos-dispatched'
+    }).catch(() => {});
+
+    await AuditLog.create({
+      user: req.user._id,
+      action: 'sos:dispatch',
+      resource: 'emergency_events',
+      status: 'warning',
+      emergencyDetected: true,
+      detail: `SOS dispatched for ${hospital?.name || 'nearest hospital'}`
+    }).catch(() => {});
 
     const cs = (profile?.conditions || []).map(id => COND_LABELS[id] || id).join(', ');
     const es = (profile?.emergencies || []).map(id => EMG_LABELS[id] || id).join(', ');

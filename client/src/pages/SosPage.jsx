@@ -53,18 +53,18 @@ export default function SosPage() {
       setTimeout(() => {
         setCallOverlay({
           hospital: nearest,
+          guardianAlert: data.guardianAlert || null,
           medicalAlert: data.medicalAlert
         });
-        window.location.href = `tel:${nearest.phone}`;
-      }, 500);
+      }, 350);
     } catch {
       setTimeout(() => {
         setCallOverlay({
           hospital: nearest,
+          guardianAlert: null,
           medicalAlert: null
         });
-        window.location.href = `tel:${nearest.phone}`;
-      }, 500);
+      }, 350);
     }
   }
 
@@ -75,11 +75,10 @@ export default function SosPage() {
         method: 'POST',
         body: JSON.stringify({ lat: 13.0827, lng: 80.2707, hospital: h })
       });
-      setCallOverlay({ hospital: h, medicalAlert: data.medicalAlert });
+      setCallOverlay({ hospital: h, guardianAlert: data.guardianAlert || null, medicalAlert: data.medicalAlert });
     } catch {
-      setCallOverlay({ hospital: h, medicalAlert: null });
+      setCallOverlay({ hospital: h, guardianAlert: null, medicalAlert: null });
     }
-    window.location.href = `tel:${phone}`;
   }
 
   function endCall() {
@@ -94,6 +93,7 @@ export default function SosPage() {
         <CallingOverlay
           hospital={callOverlay.hospital}
           guardian={user.guardian}
+          guardianAlert={callOverlay.guardianAlert}
           medicalAlert={callOverlay.medicalAlert}
           userName={user.name}
           onEndCall={endCall}
@@ -171,6 +171,10 @@ export default function SosPage() {
           <div className="card">
             <div className="qdl-t">⚡ Quick Dial</div>
             <div className="qdl-r">
+              <button type="button" className="qb qbr" onClick={() => simCall('112', 'National Emergency 112', 'National', 0)}>
+                <div className="qb-n">112</div>
+                <div className="qb-l">🆘 India ER</div>
+              </button>
               <button type="button" className="qb qbr" onClick={() => simCall('108', 'Ambulance 108', 'National', 0)}>
                 <div className="qb-n">108</div>
                 <div className="qb-l">🚑 Ambulance</div>

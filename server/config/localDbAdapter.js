@@ -61,6 +61,13 @@ function matchesQuery(doc, query) {
         if (!val.$in.map(String).includes(String(docVal))) return false;
       } else if ('$ne' in val) {
         if (String(docVal) === String(val.$ne)) return false;
+      } else if ('$gte' in val || '$lte' in val || '$gt' in val || '$lt' in val) {
+        const cmpVal = docVal instanceof Date ? docVal.getTime() : !Number.isNaN(Date.parse(docVal)) && typeof docVal === 'string' && docVal.includes('-') ? Date.parse(docVal) : Number(docVal);
+        const toScalar = (v) => (v instanceof Date ? v.getTime() : !Number.isNaN(Date.parse(v)) && typeof v === 'string' && v.includes('-') ? Date.parse(v) : Number(v));
+        if ('$gte' in val && !(cmpVal >= toScalar(val.$gte))) return false;
+        if ('$lte' in val && !(cmpVal <= toScalar(val.$lte))) return false;
+        if ('$gt' in val && !(cmpVal > toScalar(val.$gt))) return false;
+        if ('$lt' in val && !(cmpVal < toScalar(val.$lt))) return false;
       } else {
         if (JSON.stringify(docVal) !== JSON.stringify(val)) return false;
       }
@@ -170,10 +177,13 @@ class LocalQuery {
 
   then(resolve, reject) {
     try {
-      resolve(this._execute());
+      return Promise.resolve(this._execute()).then(resolve, reject);
     } catch (err) {
-      if (reject) reject(err);
+      return Promise.reject(err).then(resolve, reject);
     }
+  }
+  catch(reject) {
+    return this.then(undefined, reject);
   }
 }
 
@@ -248,6 +258,13 @@ function createLocalModel(colName, defaults = {}) {
       store[colName] = store[colName].filter(d => !matchesQuery(d, query));
       saveStore();
       return { deletedCount: before - store[colName].length };
+    },
+    async deleteOne(query = {}) {
+      const idx = store[colName].findIndex(d => matchesQuery(d, query));
+      if (idx === -1) return { deletedCount: 0 };
+      store[colName].splice(idx, 1);
+      saveStore();
+      return { deletedCount: 1 };
     },
     async countDocuments(query = {}) {
       return store[colName].filter(d => matchesQuery(d, query)).length;

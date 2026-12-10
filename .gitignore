@@ -3,6 +3,11 @@ client/node_modules/
 server/node_modules/
 client/dist/
 .env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.*
 server/data/local-db.json
 *.log
 .DS_Store

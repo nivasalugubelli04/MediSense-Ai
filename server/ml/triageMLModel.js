@@ -3,6 +3,7 @@ const {
   RISK_TRAINING_VECTORS,
   MULTILINGUAL_SYMPTOM_LEXICON
 } = require('../data/trainingData');
+const { SYMPTOM_SYNONYMS } = require('../data/medicalDatasets');
 
 const HIGH_CONDITIONS = new Set(['heart', 'diabetes', 'bp', 'kidney', 'stroke', 'copd', 'cancer']);
 const MED_CONDITIONS = new Set(['asthma', 'thyroid', 'epilepsy']);
@@ -12,6 +13,11 @@ function normalizeMultilingualText(text = '') {
   for (const [nativeToken, enToken] of Object.entries(MULTILINGUAL_SYMPTOM_LEXICON)) {
     if (out.includes(nativeToken)) {
       out += ' ' + enToken;
+    }
+  }
+  for (const [synonym, canonical] of Object.entries(SYMPTOM_SYNONYMS)) {
+    if (out.includes(synonym)) {
+      out += ' ' + canonical;
     }
   }
   return out;

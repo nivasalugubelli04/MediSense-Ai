@@ -20,25 +20,28 @@
   --serif:'DM Serif Display',serif;
   --mono:'JetBrains Mono',monospace;
 }
-body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-height:100vh;font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
-.stage{display:flex;align-items:flex-start;gap:44px;max-width:1240px;width:100%}
-.lp{flex:1;color:#fff;padding-top:12px;min-width:240px}
+body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-height:100vh;font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:28px 24px;overflow-x:hidden}
+.stage{display:flex;align-items:stretch;gap:36px;max-width:1360px;width:100%}
+.lp{flex:0 0 430px;color:#fff;padding-top:6px;display:flex;flex-direction:column;justify-content:center}
 .lp-ey{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .lp-ey span{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;padding:2px 8px;border-radius:9999px;font-size:10px}
-.lp-h1{font-family:var(--serif);font-size:46px;line-height:1.05;margin-bottom:14px}
+.lp-h1{font-family:var(--serif);font-size:48px;line-height:1.05;margin-bottom:14px}
 .lp-h1 em{font-style:italic;color:#A78BFA}
-.lp-p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:22px}
-.lp-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
-.lp-f{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;font-size:13px;color:rgba(255,255,255,.8);line-height:1.5}
+.lp-p{font-size:14.5px;color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:20px}
+.lp-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.lp-f{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.5;transition:.18s}
+.lp-f:hover{background:rgba(255,255,255,.12);border-color:rgba(167,139,250,.5);transform:translateX(3px)}
 .lp-f-ico{flex-shrink:0;font-size:16px;margin-top:1px}
 .lp-chips{display:flex;flex-wrap:wrap;gap:6px}
-.lp-chip{padding:4px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:9999px;font-size:11px;font-weight:700;color:rgba(255,255,255,.7)}
+.lp-chip{padding:4px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:9999px;font-size:11px;font-weight:700;color:rgba(255,255,255,.75)}
 .lp-new{background:rgba(124,58,237,.3);border-color:rgba(167,139,250,.5);color:#C4B5FD}
 .lp-red{background:rgba(225,29,72,.3);border-color:rgba(251,113,133,.5);color:#FDA4AF}
-.pc{display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0}
-.phone{width:385px;height:775px;background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 2px #2a2a2a,0 30px 80px rgba(0,0,0,.55),0 0 100px rgba(124,58,237,.25);position:relative;overflow:hidden}
-.phone::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:114px;height:28px;background:#111;border-radius:0 0 18px 18px;z-index:200}
-.ps{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:var(--bg)}
+.pc{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.phone{width:100%;flex:1;min-height:700px;max-height:800px;background:var(--bg);border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 28px 80px rgba(0,0,0,.48),0 0 90px rgba(124,58,237,.22);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.desktop-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(17,12,34,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12);flex-shrink:0;flex-wrap:wrap}
+.desktop-brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:13px;letter-spacing:1px}
+.desktop-brand .lx{width:26px;height:26px;font-size:13px;background:linear-gradient(135deg,var(--p),var(--s))}
+.ps{width:100%;flex:1;min-height:0;overflow:hidden;position:relative;background:var(--bg)}
 .sc{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}
 .sc.on{opacity:1;pointer-events:all}
 .scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -64,7 +67,7 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .divider{display:flex;align-items:center;gap:10px;margin:14px 0}
 .divider span{font-size:11px;color:var(--t3);font-weight:600;white-space:nowrap}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--brd)}
-.shdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:46px 14px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.shdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:16px 22px;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .shdr-bk{width:32px;height:32px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;font-weight:900;flex-shrink:0}
 .shdr-t{flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff}
 .shdr-a{width:32px;height:32px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
@@ -76,7 +79,7 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 @keyframes pdot{0%,100%{opacity:1}50%{opacity:.4}}
 /* Splash */
 #sc-splash{background:linear-gradient(170deg,#4C1D95,#6D28D9 40%,#1D4ED8)}
-.spi{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:36px 24px;text-align:center}
+.spi{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;max-width:460px;margin:0 auto;padding:36px 28px;text-align:center}
 .sp-x{width:86px;height:86px;background:rgba(255,255,255,.15);border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:16px;animation:spop .6s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(0,0,0,.2)}
 @keyframes spop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 .sp-m{font-size:44px;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;animation:fup .5s .1s ease both}
@@ -95,11 +98,11 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .sp-sdg strong{color:rgba(255,255,255,.8)}
 /* Auth */
 #sc-signup,#sc-login{background:var(--bg)}
-.auth-hdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:46px 20px 24px;text-align:center;flex-shrink:0}
+.auth-hdr{background:linear-gradient(135deg,var(--pd),var(--pl));padding:22px 24px;text-align:center;flex-shrink:0}
 .auth-hdr .logo{justify-content:center;margin-bottom:10px}
 .auth-hdr h2{font-size:20px;font-weight:900;color:#fff;margin-bottom:3px}
 .auth-hdr p{font-size:12px;color:rgba(255,255,255,.7)}
-.auth-body{padding:16px 17px 28px}
+.auth-body{padding:20px 24px 32px;max-width:560px;margin:0 auto;width:100%}
 .auth-sec{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;margin-top:4px;display:flex;align-items:center;gap:6px}
 .auth-sec::after{content:'';flex:1;height:1px;background:var(--brd)}
 .gc{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #FCD34D;border-radius:14px;padding:12px;margin-bottom:12px}
@@ -109,16 +112,16 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .auth-sw a{color:var(--p);font-weight:700;cursor:pointer}
 /* SOS */
 #sc-sos{background:#fff;overflow-y:auto}
-.sos-grad{background:linear-gradient(180deg,#4C1D95 0%,#7C3AED 30%,#C4B5FD 70%,#F8FAFC 100%);padding:46px 18px 20px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.sos-grad{background:linear-gradient(180deg,#4C1D95 0%,#7C3AED 30%,#C4B5FD 70%,#F8FAFC 100%);padding:22px 28px 20px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .upill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:6px 14px;margin:8px 0;cursor:pointer;transition:.2s}
 .upill:hover{background:rgba(255,255,255,.26)}
 .up-av{width:26px;height:26px;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:900;flex-shrink:0}
 .up-nm{font-size:12px;font-weight:800;color:#fff}
 .up-rk{font-size:10px;color:rgba(255,255,255,.75)}
-.ga-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:7px 12px;margin-bottom:8px;width:100%;display:flex;align-items:center;gap:8px}
+.ga-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 14px;margin:0 auto 8px;width:100%;max-width:540px;display:flex;align-items:center;gap:8px}
 .ga-ico{font-size:16px}
 .ga-txt{font-size:11px;color:rgba(255,255,255,.9);font-weight:600;line-height:1.4}
-.rb{background:rgba(220,38,38,.22);border:1.5px solid rgba(220,38,38,.45);border-radius:12px;padding:8px 13px;margin-bottom:10px;width:100%}
+.rb{background:rgba(220,38,38,.22);border:1.5px solid rgba(220,38,38,.45);border-radius:12px;padding:8px 13px;margin:0 auto 10px;width:100%;max-width:540px}
 .rb-t{font-size:11px;color:#fff;font-weight:700;line-height:1.5}
 .sos-hd{font-size:22px;font-weight:900;color:#fff;text-align:center;margin:6px 0 2px}
 .sos-sd{font-size:13px;color:rgba(255,255,255,.8);text-align:center;margin-bottom:14px}
@@ -132,19 +135,19 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .sos-lb{font-size:27px;font-weight:900;color:#fff;letter-spacing:3px}
 .sos-hint{font-size:11px;color:var(--t2);text-align:center;padding:0 16px;margin-bottom:10px}
 /* Blood Need Button on SOS screen */
-.blood-need-btn{margin:0 14px 10px;padding:12px;border-radius:12px;border:2px solid #E11D48;background:rgba(225,29,72,.06);text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.blood-need-btn{margin:12px auto 10px;max-width:540px;width:calc(100% - 28px);padding:12px;border-radius:12px;border:2px solid #E11D48;background:rgba(225,29,72,.06);text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
 .blood-need-btn:hover{background:rgba(225,29,72,.12)}
 .bnb-ico{font-size:18px}
 .bnb-txt{font-size:13px;font-weight:800;color:#E11D48}
 .bnb-sub{font-size:10px;color:var(--t2);margin-top:1px}
-.qdl{padding:0 14px 8px;width:100%}
+.qdl{padding:0 14px 8px;width:100%;max-width:568px;margin:0 auto}
 .qdl-t{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .qdl-r{display:flex;gap:8px}
 .qb{flex:1;padding:9px 3px;background:#fff;border:2px solid var(--brd);border-radius:11px;text-align:center;cursor:pointer;transition:.15s}
 .qb:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.07)}
 .qb-n{font-size:17px;font-weight:900}.qb-l{font-size:9px;color:var(--t2);font-weight:700;margin-top:1px}
 .qbr .qb-n{color:var(--d)}.qbb .qb-n{color:var(--s)}.qbw .qb-n{color:var(--w)}
-.nem{margin:4px 14px 8px;padding:12px;border-radius:9999px;border:2px solid var(--p);background:rgba(124,58,237,.07);text-align:center;cursor:pointer;font-size:13px;font-weight:800;color:var(--p);transition:.2s}
+.nem{margin:4px auto 8px;max-width:540px;width:calc(100% - 28px);padding:12px;border-radius:9999px;border:2px solid var(--p);background:rgba(124,58,237,.07);text-align:center;cursor:pointer;font-size:13px;font-weight:800;color:var(--p);transition:.2s}
 .nem:hover{background:var(--p);color:#fff}
 .sos-dc{font-size:9.5px;color:var(--t3);text-align:center;padding:0 18px 12px;line-height:1.5}
 /* Calling overlay */
@@ -156,26 +159,26 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .cttl{font-size:18px;font-weight:900;color:#fff;margin-bottom:2px;text-align:center}
 .cnm{font-size:14px;color:rgba(255,255,255,.85);font-weight:700;text-align:center}
 .cph{font-size:11px;color:rgba(255,255,255,.6);font-family:var(--mono);margin-bottom:12px;text-align:center}
-.chc{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:12px;width:100%;max-width:280px;text-align:center;margin-bottom:10px}
+.chc{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:14px;width:100%;max-width:380px;text-align:center;margin-bottom:10px}
 .chc-ic{font-size:26px;margin-bottom:4px}
 .chc-nm{font-size:13px;font-weight:800;color:#fff}
 .chc-ar{font-size:10.5px;color:rgba(255,255,255,.7);margin-top:2px}
 .chc-ds{font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;font-family:var(--mono)}
-.sms-ok{background:rgba(5,150,105,.22);border:1px solid rgba(5,150,105,.5);border-radius:12px;padding:9px 12px;width:100%;max-width:280px;margin-bottom:10px}
+.sms-ok{background:rgba(5,150,105,.22);border:1px solid rgba(5,150,105,.5);border-radius:12px;padding:10px 14px;width:100%;max-width:380px;margin-bottom:10px}
 .sms-ok-t{font-size:11px;font-weight:800;color:#A7F3D0;margin-bottom:2px;display:flex;align-items:center;gap:5px}
 .sms-ok-b{font-size:10.5px;color:rgba(255,255,255,.8);line-height:1.5}
-.cpa{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:9px 12px;width:100%;max-width:280px;margin-bottom:10px;display:none}
+.cpa{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 14px;width:100%;max-width:380px;margin-bottom:10px;display:none}
 .cpa-t{font-size:9.5px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.5px;margin-bottom:3px}
 .cpa-b{font-size:10px;color:rgba(255,255,255,.75);line-height:1.5}
 .end-btn{background:#fff;color:var(--d);border:none;border-radius:9999px;padding:10px 28px;font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
 .end-btn:hover{transform:scale(1.04)}
 /* Blood Donation Screen */
 #sc-blood{background:var(--bg)}
-.blood-hdr{background:linear-gradient(135deg,#9F1239,#E11D48);padding:46px 14px 20px;flex-shrink:0}
+.blood-hdr{background:linear-gradient(135deg,#9F1239,#E11D48);padding:18px 22px;flex-shrink:0}
 .blood-hdr-inner{display:flex;align-items:center;gap:10px}
 .blood-hdr-bk{width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;font-weight:900;flex-shrink:0}
 .blood-hdr-t{flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff}
-.blood-body{padding:14px 14px 28px}
+.blood-body{padding:20px 24px 32px;max-width:620px;margin:0 auto;width:100%}
 .blood-alert{background:linear-gradient(135deg,#FFF1F2,#FFE4E6);border:2px solid #FECDD3;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
 .ba-ico{font-size:36px;margin-bottom:6px}
 .ba-nm{font-size:16px;font-weight:900;color:#9F1239;margin-bottom:2px}
@@ -285,7 +288,7 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .fup-btn:hover{border-color:var(--pl);color:var(--pd);background:var(--ppp)}
 /* Profile */
 #sc-profile{background:var(--bg)}
-.pb{padding:13px 13px 28px}
+.pb{padding:20px 24px 32px;max-width:640px;margin:0 auto;width:100%}
 .pavc{display:flex;align-items:center;gap:13px;background:#fff;border-radius:16px;padding:13px;margin-bottom:10px;border:1px solid var(--brd)}
 .pavc-c{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900;flex-shrink:0}
 .pac-nm{font-size:17px;font-weight:900;color:var(--t1)}
@@ -328,7 +331,7 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .lob:hover{border-color:var(--d);color:var(--d)}
 /* Onboard */
 #sc-onboard{background:var(--bg)}
-.ob-body{padding:14px 14px 28px}
+.ob-body{padding:20px 24px 32px;max-width:620px;margin:0 auto;width:100%}
 .ob-sec{margin-bottom:13px}
 .ob-sl{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
 .ob-sl::after{content:'';flex:1;height:1px;background:var(--brd)}
@@ -347,18 +350,18 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-radius:12px;padding:11px 17px;font-size:12px;font-weight:700;max-width:320px;text-align:center;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.hide{opacity:0;transform:translateX(-50%) translateY(8px)}
 /* Nav */
-.nsw{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
-.nsb{padding:6px 11px;border-radius:9999px;border:none;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;transition:.2s;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
-.nsb.on{background:#fff;color:var(--pd)}
-@media(max-width:860px){.stage{flex-direction:column;align-items:center}.lp{text-align:center}.lp-chips,.lp-feats{margin:0 auto 18px;max-width:380px}}
-@media(max-width:420px){.phone{width:350px;height:730px}}
+.nsw{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.nsb{padding:7px 13px;border-radius:9999px;border:1px solid rgba(255,255,255,.12);font-family:var(--font);font-size:11.5px;font-weight:700;cursor:pointer;transition:.2s;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.nsb:hover{background:rgba(255,255,255,.18);color:#fff}
+.nsb.on{background:#fff;color:var(--pd);border-color:#fff}
+@media(max-width:980px){.stage{flex-direction:column;align-items:stretch}.lp{flex:none;text-align:center}.lp-chips,.lp-feats{margin:0 auto 18px;max-width:560px}.lp-ey{justify-content:center}.phone{min-height:660px}}
 </style>
 </head>
 <body>
 <div class="stage">
   <!-- LEFT PANEL -->
   <div class="lp">
-    <div class="lp-ey">SDG 3 Hackathon · Chennai <span>✦ v3 — Full Features</span></div>
+    <div class="lp-ey">SDG 3 Hackathon · Chennai <span>✦ v3 — Interactive Desktop Demo</span></div>
     <h1 class="lp-h1">MEDI<em>SENSE</em><br>AI</h1>
     <p class="lp-p">Complete emergency health platform. One tap calls the nearest hospital, alerts your guardian, matches blood donors, analyses symptom photos and understands your voice — all powered by Claude AI.</p>
     <div class="lp-feats">
@@ -370,19 +373,29 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
       <div class="lp-f" style="cursor:pointer" onclick="featureNav('signup')"><span class="lp-f-ico">🔐</span><div><strong>Auth + Health Profile</strong> — signup/login with Indian phone; profile persists across all sessions</div></div>
     </div>
     <div class="lp-chips">
-      <span class="lp-chip">React Native</span><span class="lp-chip">Expo</span>
+      <span class="lp-chip">React</span><span class="lp-chip">Vite</span><span class="lp-chip">Node.js</span>
       <span class="lp-chip lp-new">Claude Sonnet 4</span>
       <span class="lp-chip lp-red">Blood Network</span>
       <span class="lp-chip lp-new">Image Analysis</span>
       <span class="lp-chip lp-new">Voice Input</span>
       <span class="lp-chip">Guardian SMS</span>
-      <span class="lp-chip">AsyncStorage</span>
     </div>
   </div>
 
-  <!-- PHONE MOCKUP -->
+  <!-- DESKTOP APP WORKSPACE -->
   <div class="pc">
     <div class="phone">
+      <div class="desktop-bar">
+        <div class="desktop-brand"><div class="lx">✚</div><span>MEDI SENSE AI</span><div class="ldot"></div></div>
+        <div class="nsw">
+          <button class="nsb on" id="nsb-splash" onclick="go('splash')">🏠 Home</button>
+          <button class="nsb" id="nsb-sos" onclick="go('sos')">🚨 SOS</button>
+          <button class="nsb" id="nsb-blood" onclick="go('blood')">🩸 Blood</button>
+          <button class="nsb" id="nsb-chat" onclick="go('chat')">💬 AI Triage</button>
+          <button class="nsb" id="nsb-profile" onclick="go('profile')">👤 Profile</button>
+          <button class="nsb" id="nsb-login" onclick="go('login')">🔐 Login</button>
+        </div>
+      </div>
       <div class="ps">
 
         <!-- CALLING OVERLAY -->
@@ -585,13 +598,15 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
           <div class="tr" id="tr"><div class="av av-ai">✚</div><div class="tbub"><div class="td"></div><div class="td"></div><div class="td"></div><span style="font-size:10.5px;color:var(--t3);font-style:italic;margin-left:3px">Analysing…</span></div></div>
           <div id="fupRow" class="fup-row" style="display:none"></div>
           <div class="qpw" id="qpw">
-            <div class="qpl">Quick start — tap a symptom:</div>
+            <div class="qpl">Quick start — tap a symptom or disease query:</div>
             <div class="qpcs">
-              <div class="qpc" onclick="sendQ('I have a high fever since yesterday')">🤒 Fever</div>
+              <div class="qpc" onclick="sendQ('I have high fever and pain behind my eyes for 2 days')">🦟 Fever / Dengue</div>
               <div class="qpc" onclick="sendQ('Chest tightness and difficulty breathing')">💔 Chest</div>
-              <div class="qpc" onclick="sendQ('Severe stomach pain and nausea')">🤢 Stomach</div>
-              <div class="qpc" onclick="sendQ('Severe headache for a few hours')">🤕 Headache</div>
+              <div class="qpc" onclick="sendQ('Severe stomach pain, nausea and loose motion')">🤢 Stomach</div>
+              <div class="qpc" onclick="sendQ('Pounding headache and blurred vision')">🤕 Headache / BP</div>
               <div class="qpc" onclick="sendQ('Feeling dizzy, blood sugar may be low')">💉 Sugar</div>
+              <div class="qpc" onclick="sendQ('What are symptoms and precautions for asthma attack?')">🫁 Asthma Info</div>
+              <div class="qpc" onclick="sendQ('Burning urination and lower pelvic pain')">🔬 UTI Check</div>
             </div>
           </div>
           <!-- Image preview -->
@@ -625,15 +640,6 @@ body{background:linear-gradient(135deg,#1C0A3C 0%,#2E1065 35%,#1E3A5F 100%);min-
         </div>
 
       </div>
-    </div>
-    <!-- Nav -->
-    <div class="nsw">
-      <button class="nsb on" id="nsb-splash" onclick="go('splash')">🏠</button>
-      <button class="nsb" id="nsb-login" onclick="go('login')">🔒</button>
-      <button class="nsb" id="nsb-sos" onclick="go('sos')">🚨 SOS</button>
-      <button class="nsb" id="nsb-blood" onclick="go('blood')">🩸</button>
-      <button class="nsb" id="nsb-chat" onclick="go('chat')">💬</button>
-      <button class="nsb" id="nsb-profile" onclick="go('profile')">👤</button>
     </div>
   </div>
 </div>
@@ -1206,40 +1212,64 @@ async function callClaude(txt,imgData){
 }
 
 function buildDemoReply(txt,imgData){
-  const lower=(txt||'').toLowerCase();
+  const raw=(txt||'').trim();
+  const syn={'chest tightness':'chest pain tightness','shortness of breath':'breathing','loose motion':'diarrhea','low sugar':'hypoglycemia sugar','burning pee':'burning urination','giddiness':'dizzy','காய்ச்சல்':'fever','நெஞ்சு':'chest pain','बुखार':'fever','सीने':'chest pain','पेट':'stomach pain'};
+  let lower=raw.toLowerCase();
+  Object.keys(syn).forEach(k=>{if(lower.includes(k))lower+=' '+syn[k];});
+  const prior=chatH.slice(-6).filter(m=>m.role==='user').map(m=>m.content.toLowerCase()).join(' ');
+  const combined=prior+' '+lower;
   const nm=cur?cur.name.split(' ')[0]:'there';
   const hasMI=pat&&(pat.emergencies||[]).includes('mi');
   const hasDM=pat&&(pat.conditions||[]).includes('diabetes');
   const hasBP=pat&&(pat.conditions||[]).includes('bp');
+  const alg=(pat?.allergies||'').trim();
+  const isInfo=/what is|tell me about|symptoms of|precautions for|explain/i.test(raw);
+  const hasSev=/10|[1-9]\s*\/\s*10|1-3|4-6|7-10|mild|moderate|severe|day|days|hour|hours|102|103|104|vomiting|bleeding/i.test(combined);
   let turns=0,priorTriad=false;
   for(let i=chatH.length-1;i>=0;i--){
     if(chatH[i].role==='assistant'&&chatH[i].content.includes('---TRIAD START---')){priorTriad=true;break;}
     if(chatH[i].role==='user')turns++;
   }
-  if(priorTriad&&/tell me more/i.test(lower)){
-    return 'Here are key red flags & safety notes:\n\n🚨 Watch for worsening chest pain, difficulty breathing, confusion, fainting, or fever >103°F.\n💊 Allergies avoided: '+(pat?.allergies||'None recorded')+'.\n\n⚠️ AI triage only — always consult a qualified doctor.';
+  const DS=[
+    {n:'Suspected Dengue Fever',k:['dengue','eye pain','pain behind','joint pain','high fever','rash'],u:'HIGH',h:'Apollo Hospitals / Govt General',t:['Dengue NS1 Antigen','CBC (Platelets)','LFT'],s:'High fever with retro-orbital eye pain, joint ache, or rash needs NS1 & platelet tracking.',tips:['Strictly AVOID Ibuprofen & Aspirin (bleeding risk)','Hydrate aggressively with ORS & coconut water','Get Dengue NS1 & CBC platelets checked today']},
+    {n:'Acute Asthma Exacerbation',k:['asthma','wheezing','inhaler'],u:'HIGH',h:'Apollo Hospitals / Fortis Malar',t:['Peak Flow (PEFR)','SpO2 Oximetry','Chest X-Ray'],s:'Airway spasm causing wheezing and breathlessness.',tips:['Sit upright and use your reliever inhaler with a spacer','Avoid smoke, dust, and cold triggers','Visit ER / SOS if breathing fails to improve in 15 min']},
+    {n:'Urinary Tract Infection (UTI) / Renal Colic',k:['uti','burning urination','flank pain','kidney stone','pelvic'],u:'MEDIUM',h:'Kauvery Hospital / MIOT',t:['Urine Routine & Culture','Ultrasound KUB'],s:'Urinary burning suggests UTI; severe flank pain suggests renal stone.',tips:['Drink plenty of clean water','Give a clean urine sample before starting antibiotics','Seek ER care if flank pain occurs with high fever']},
+    {n:'Acute Gastroenteritis / Food Poisoning',k:['stomach','diarrhea','loose motion','nausea','vomiting','acidity'],u:'MEDIUM',h:'Kauvery Hospital / Vijaya Hospital',t:['Stool Routine','Serum Electrolytes'],s:'Stomach cramps, nausea, vomiting, or loose motion indicate acute GI irritation or gastroenteritis.',tips:['Sip WHO ORS every 10-15 minutes','Stick to bland foods once vomiting settles','Go to ER if unable to keep water down or dizzy']},
+    {n:'Migraine / Hypertensive Headache',k:['headache','migraine','blurred vision','high bp','vertigo'],u:hasBP?'HIGH':'MEDIUM',h:'Kauvery Hospital / MGM Healthcare',t:['Blood Pressure Check','Neurological Exam'],s:'Headache with visual disturbance or hypertension requires prompt BP check.',tips:['Rest in a quiet dark room and check BP right away','Hydrate with water','Avoid '+(alg||'unprescribed NSAID painkillers')]}
+  ];
+  const matched=DS.find(d=>d.k.some(w=>combined.includes(w)));
+  if(priorTriad&&/tell me more|red flag|tests/i.test(lower)){
+    return '📋 **Clinical Agent Deep-Dive:**\n\n🔬 **Tests:** '+(matched?matched.t.join(', '):'CBC, Vitals, ECG')+'\n🏥 **Hospital:** '+(matched?matched.h:'Apollo Hospitals / nearest ER')+'\n💊 **Allergies avoided:** '+(alg||'None recorded')+'\n🚨 **Red Flags:** Chest pressure, trouble breathing, fainting, confusion, or persistent vomiting.\n\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  if(isInfo&&matched&&!imgData){
+    return '📚 **Medical Dataset Briefing — '+matched.n+'**\n\n---TRIAD START---\n'+(matched.u==='HIGH'?'🔴':'🟠')+' RISK LEVEL: '+matched.u+'\n'+matched.s+'\n\n💡 HEALTH TIPS:\n'+matched.tips.map(x=>'• '+x).join('\n')+'\n\n⚡ URGENCY: '+matched.u+' — Tests: '+matched.t.join(', ')+' ('+matched.h+')\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
   }
   if(imgData){
-    return '---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nSymptom photo analysed. Monitor carefully for spreading redness, warmth, swelling, or persistent bleeding.\n\n💡 HEALTH TIPS:\n• Gently clean the area with mild soap and clean water\n• Cover with a sterile dressing and avoid scratching\n• Seek urgent clinic care if pus, fever, or spreading redness develops\n\n⚡ URGENCY: MEDIUM — consult a physician today\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+    return '---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nSymptom photo analysed against dermatology & wound dataset. Monitor for spreading redness, warmth, or bleeding.\n\n💡 HEALTH TIPS:\n• Clean gently with mild soap and clean running water\n• Cover with sterile dressing and avoid scratching\n• Seek urgent care if swelling spreads or bleeding persists\n\n⚡ URGENCY: MEDIUM — consult a physician today\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
   }
   if(hasMI&&/chest|breath|arm|jaw|tight|squeeze/.test(lower)){
-    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\n'+nm+' has Heart Attack history — chest symptoms are CRITICAL.\n\n💡 HEALTH TIPS:\n• STOP all activity immediately\n• Loosen tight clothing\n• Chew Aspirin 325mg if not allergic to it\n\n⚡ URGENCY: CRITICAL — call 108 or use SOS NOW\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\n'+nm+' has Heart Attack history — chest symptoms are CRITICAL.\n\n💡 HEALTH TIPS:\n• STOP all activity immediately\n• Loosen tight clothing\n• '+(alg.toLowerCase().includes('aspirin')?'Avoid Aspirin due to listed allergy':'Chew Aspirin 325mg if not allergic to it')+'\n\n⚡ URGENCY: CRITICAL — call 108 or use SOS NOW\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
   }
-  if(/chest|breath|heart|tight/.test(lower)){
-    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\nChest/breathing symptoms need immediate evaluation.\n\n💡 HEALTH TIPS:\n• Stop all activity\n• Loosen clothing\n• Do not drive yourself\n\n⚡ URGENCY: CRITICAL — go to ER immediately\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  if(/chest|breath|heart|tight|slurred speech|face drooping|anaphylaxis/.test(lower)){
+    return '---TRIAD START---\n🔴 RISK LEVEL: HIGH\nChest/breathing or neurological red-flag symptoms need immediate evaluation.\n\n💡 HEALTH TIPS:\n• Stop all activity immediately\n• Loosen tight clothing\n• Do not drive yourself\n\n⚡ URGENCY: CRITICAL — Apollo Hospitals ER / call 108 NOW\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
   }
   if(hasDM&&/dizzy|shak|sweat|confus|sugar/.test(lower)){
     return '---TRIAD START---\n🟠 RISK LEVEL: MEDIUM\nDiabetic patient — possible hypoglycemia.\n\n💡 HEALTH TIPS:\n• Check blood glucose NOW\n• Take 15g fast carbs if <70mg/dL\n• Rest and recheck in 15 minutes\n\n⚡ URGENCY: HIGH — see doctor today if not improving\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
   }
-  const severe=/7-10|7–10|severe|3\+ days|vomiting/.test(lower);
-  if(turns<=1&&!severe){
-    if(/fever|temp/.test(lower))return 'What symptoms are you experiencing in detail?\n\n• How high is your temperature and how long has it lasted?\n• What is your discomfort/pain level (1-10)?';
-    if(/stomach|nausea|vomit/.test(lower))return 'To evaluate your stomach symptoms:\n\n• How severe is the pain (1-10)?\n• How long has it lasted?\n• Are you experiencing vomiting or fever?';
-    if(/head|migraine/.test(lower))return (hasBP?'With Hypertension in your profile, let us check carefully:\n\n':'')+'• What is your pain level (1-10)?\n• How long has the headache lasted?';
+  if(turns<=1&&!hasSev){
+    if(/fever|temp/.test(lower))return 'What symptoms are you experiencing in detail?\n\n• How high is your temperature and how long has it lasted?\n• Do you have eye pain, chills, rash, or body aches?\n• What is your discomfort level (1-10)?';
+    if(/stomach|nausea|vomit|diarrhea/.test(lower))return 'To evaluate your stomach symptoms:\n\n• How severe is the pain (1-10) and where is it located?\n• How long has it lasted?\n• Are you having vomiting or fever?';
+    if(/head|migraine/.test(lower))return (hasBP?'With Hypertension in your profile, let us check carefully:\n\n':'')+'• What is your pain level (1-10)?\n• Any blurred vision or dizziness?';
     return 'To give you accurate triage:\n\n• What is your pain level (1-10)?\n• How long has this lasted?\n• Any fever, nausea, or breathing trouble?';
   }
-  const rk=(severe||pat?.riskLevel==='HIGH')?'MEDIUM':'LOW';
-  return '---TRIAD START---\n'+(rk==='MEDIUM'?'🟠':'🟢')+' RISK LEVEL: '+rk+'\nBased on your reported symptoms and medical history, '+(rk==='MEDIUM'?'a same-day clinic evaluation is recommended.':'monitor closely and rest at home.')+'\n\n💡 HEALTH TIPS:\n• Rest and stay well-hydrated\n• Monitor symptoms for any worsening\n• Avoid '+(pat?.allergies||'unprescribed medication')+' and consult a doctor\n\n⚡ URGENCY: '+rk+' — '+(rk==='MEDIUM'?'see a doctor within 24 hours':'home care and monitor')+'\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  if(matched){
+    const rk=matched.u==='HIGH'||pat?.riskLevel==='HIGH'?'HIGH':'MEDIUM';
+    const tips=[...matched.tips];
+    if(alg)tips[2]='Avoid '+alg+' (listed allergy) — verify safe options with a doctor';
+    return '---TRIAD START---\n'+(rk==='HIGH'?'🔴':'🟠')+' RISK LEVEL: '+rk+'\n'+matched.n+': '+matched.s+'\n\n💡 HEALTH TIPS:\n'+tips.slice(0,3).map(x=>'• '+x).join('\n')+'\n\n⚡ URGENCY: '+rk+' — '+matched.h+' · Tests: '+matched.t.join(', ')+'\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
+  }
+  const rk=(pat?.riskLevel==='HIGH')?'MEDIUM':'LOW';
+  return '---TRIAD START---\n'+(rk==='MEDIUM'?'🟠':'🟢')+' RISK LEVEL: '+rk+'\nBased on your reported symptoms and medical history, '+(rk==='MEDIUM'?'a same-day clinic evaluation is recommended.':'monitor closely and rest at home.')+'\n\n💡 HEALTH TIPS:\n• Rest and stay well-hydrated with ORS\n• Monitor symptoms for any worsening\n• Avoid '+(alg||'unprescribed medication')+' and consult a doctor\n\n⚡ URGENCY: '+rk+' — '+(rk==='MEDIUM'?'see a doctor within 24 hours':'home care and monitor')+'\n---TRIAD END---\n⚠️ AI triage only — always consult a qualified doctor.';
 }
 
 // ===== TRIAD PARSER =====
